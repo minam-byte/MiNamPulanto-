@@ -1,0 +1,3122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1B5E20">
+<meta name="description" content="MiNamPulanto - Learn, Play & Do Business">
+<title>MiNamPulanto - Learn, Play &amp; Do Business</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green-900:#123E14;
+  --green-800:#1B5E20;
+  --green-700:#2E7D32;
+  --green-600:#388E3C;
+  --light-green:#A5D6A7;
+  --cream:#F5EEDD;
+  --cream-2:#FFFDF7;
+  --wood:#6D4C41;
+  --wood-dark:#4E342E;
+  --wood-light:#A1887F;
+  --ink:#1E2B22;
+  --muted:#6C7C71;
+  --line:rgba(27,94,32,.12);
+  --shadow-sm:0 4px 14px rgba(27,94,32,.08);
+  --shadow-md:0 14px 34px rgba(27,94,32,.12);
+  --shadow-lg:0 26px 60px rgba(27,94,32,.18);
+  --r-lg:24px;
+  --r-md:18px;
+  --r-sm:14px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:'Poppins',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+  min-height:100vh;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  font-size:15px;
+  line-height:1.55;
+}
+body::before{
+  content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(58rem 40rem at 88% -12%, rgba(165,214,167,.55), transparent 62%),
+    radial-gradient(46rem 34rem at -8% 4%, rgba(27,94,32,.18), transparent 60%),
+    radial-gradient(52rem 40rem at 50% 118%, rgba(109,76,65,.16), transparent 62%);
+}
+h1,h2,h3,h4,p{margin:0}
+button{font-family:inherit}
+svg.ic{width:20px;height:20px;flex:0 0 auto;display:block}
+.svg-sprite{position:absolute;width:0;height:0;overflow:hidden}
+
+/* ---------- SHELL ---------- */
+.shell{display:flex;gap:26px;max-width:1320px;margin:0 auto;padding:26px 22px 70px;align-items:flex-start}
+
+/* ---------- SIDEBAR ---------- */
+.sidebar{
+  position:sticky;top:26px;flex:0 0 252px;width:252px;
+  max-height:calc(100vh - 52px);overflow-y:auto;
+  background:linear-gradient(180deg,#1B5E20 0%,#175019 55%,#123E14 100%);
+  border-radius:28px;padding:18px 14px 22px;color:#E8F5E9;
+  box-shadow:0 26px 54px rgba(18,62,20,.34), inset 0 1px 0 rgba(255,255,255,.14);
+  scrollbar-width:thin;scrollbar-color:rgba(165,214,167,.4) transparent;
+}
+.sidebar::-webkit-scrollbar{width:6px}
+.sidebar::-webkit-scrollbar-thumb{background:rgba(165,214,167,.35);border-radius:99px}
+.side-brand{display:flex;align-items:center;gap:11px;padding:6px 8px 14px}
+.brand-mark{
+  width:40px;height:40px;border-radius:13px;display:grid;place-items:center;flex:0 0 40px;
+  background:linear-gradient(140deg,#A5D6A7,#6DBB71);color:#123E14;
+  box-shadow:0 8px 18px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.6);
+}
+.brand-text b{display:block;font-size:.98rem;font-weight:700;letter-spacing:.3px;color:#F5EEDD}
+.brand-text span{display:block;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(200,230,200,.62)}
+.side-close{display:none;margin-left:auto}
+.nav-group{margin:14px 10px 6px;font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(200,230,200,.5);font-weight:600}
+.nav-item{
+  display:flex;align-items:center;gap:12px;width:100%;padding:11px 13px;margin-bottom:4px;
+  border:0;border-radius:14px;background:transparent;color:#CDE6CB;
+  font-size:.9rem;font-weight:500;text-align:left;cursor:pointer;
+  transition:background .22s ease, color .22s ease, transform .22s ease;
+}
+.nav-item:hover{background:rgba(165,214,167,.14);color:#fff;transform:translateX(3px)}
+.nav-item.active{
+  background:linear-gradient(135deg,#A5D6A7,#7BC67F);color:#0E3610;font-weight:600;
+  box-shadow:0 12px 24px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.7);
+}
+.nav-item .tag{margin-left:auto;font-size:.6rem;padding:2px 7px;border-radius:99px;background:rgba(0,0,0,.28);color:#FFD9A0;letter-spacing:.04em}
+.nav-item.active .tag{background:rgba(18,62,20,.18);color:#123E14}
+
+/* ---------- CONTENT ---------- */
+.content{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:20px}
+.view{display:none;flex-direction:column;gap:20px}
+.view.active{display:flex;animation:fadeUp .38s cubic-bezier(.2,.7,.3,1) both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+.card{
+  background:linear-gradient(180deg,#FFFDF8 0%,#FAF6EA 100%);
+  border-radius:var(--r-lg);padding:22px;border:1px solid var(--line);
+  box-shadow:var(--shadow-md);
+}
+.card-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.card-icon{
+  width:44px;height:44px;flex:0 0 44px;border-radius:15px;display:grid;place-items:center;
+  background:linear-gradient(140deg,#E9F5EA,#CDE7CE);color:var(--green-800);
+  box-shadow:inset 0 1px 0 #fff, 0 6px 14px rgba(27,94,32,.12);
+}
+.card-icon--wood{background:linear-gradient(140deg,#EFE3DA,#DCC9BC);color:var(--wood-dark)}
+.card-title{font-size:1.02rem;font-weight:600;color:var(--green-800);letter-spacing:.2px}
+.card-sub{font-size:.76rem;color:var(--muted)}
+.card-body p{font-size:.88rem;color:var(--muted);margin-bottom:10px}
+.card-body p:last-child{margin-bottom:0}
+
+/* ---------- HERO ---------- */
+.hero{display:flex;flex-direction:column;gap:6px;align-items:flex-start;position:relative;overflow:hidden}
+.hero::after{
+  content:'';position:absolute;right:-60px;top:-70px;width:220px;height:220px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%, rgba(165,214,167,.75), rgba(165,214,167,0) 70%);
+}
+.hero-kicker{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--wood);font-weight:600}
+.hero-title{font-size:clamp(1.8rem,5vw,2.5rem);font-weight:800;color:var(--green-800);letter-spacing:-.5px;line-height:1.1}
+.hero-sub{font-size:.92rem;color:var(--muted);font-weight:500}
+.hero-pill{margin-top:10px;display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:99px;
+  background:rgba(27,94,32,.08);border:1px solid var(--line);font-size:.78rem;color:var(--green-800);font-weight:500}
+
+/* ---------- CLOCK ---------- */
+.clock-wrap{display:flex;flex-direction:column;align-items:center;gap:16px;padding:6px 0 2px}
+.analog{
+  position:relative;width:min(64vw,214px);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 32% 26%, #FFFDF6 0%, #F2E9D5 62%, #E4D9BF 100%);
+  border:9px solid #6D4C41;
+  box-shadow:0 22px 44px rgba(27,94,32,.22), inset 0 6px 20px rgba(109,76,65,.20), inset 0 -6px 16px rgba(255,255,255,.75);
+}
+.analog::after{content:'';position:absolute;inset:6px;border-radius:50%;border:1px solid rgba(109,76,65,.35)}
+.dial{position:absolute;inset:0;border-radius:50%}
+.tick{position:absolute;width:3px;height:11px;border-radius:3px;background:rgba(109,76,65,.65)}
+.tick.major{width:4px;height:14px;background:var(--green-800)}
+.num{position:absolute;font-size:clamp(.66rem,2.4vw,.86rem);font-weight:600;color:var(--wood-dark);letter-spacing:.02em}
+.hand{position:absolute;left:50%;bottom:50%;transform-origin:50% 100%;border-radius:99px;will-change:transform}
+.hand.hour{width:6px;height:29%;margin-left:-3px;background:linear-gradient(180deg,#2E7D32,#123E14);box-shadow:0 2px 5px rgba(0,0,0,.18)}
+.hand.minute{width:4px;height:38%;margin-left:-2px;background:linear-gradient(180deg,#1B5E20,#0E3610);box-shadow:0 2px 5px rgba(0,0,0,.18)}
+.hand.second{width:2px;height:42%;margin-left:-1px;background:linear-gradient(180deg,#B0776A,#6D4C41);transition:transform .12s cubic-bezier(.34,2.4,.5,1)}
+.cap{position:absolute;left:50%;top:50%;width:13px;height:13px;border-radius:50%;background:#6D4C41;
+  transform:translate(-50%,-50%);box-shadow:0 0 0 3px rgba(109,76,65,.22), inset 0 1px 0 rgba(255,255,255,.5)}
+.digital{
+  font-size:clamp(1.7rem,7vw,2.4rem);font-weight:700;letter-spacing:.12em;font-variant-numeric:tabular-nums;
+  color:var(--green-800);background:#FFFDF7;padding:6px 26px;border-radius:99px;
+  border:1px solid var(--line);box-shadow:var(--shadow-sm);
+}
+.date-line{font-size:.82rem;color:var(--muted);text-transform:capitalize;text-align:center}
+
+/* ---------- BUTTONS ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  min-height:46px;padding:11px 20px;border-radius:var(--r-sm);border:1px solid transparent;
+  font-size:.88rem;font-weight:600;cursor:pointer;
+  transition:transform .16s ease, box-shadow .22s ease, background .22s ease, color .22s ease;
+  background:#EFE8D8;color:#33452F;user-select:none;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:scale(.975)}
+.btn:focus-visible{outline:3px solid rgba(46,125,50,.45);outline-offset:2px}
+.btn-primary{background:linear-gradient(135deg,#2E7D32,#1B5E20);color:#F5EEDD;box-shadow:0 14px 26px rgba(27,94,32,.26)}
+.btn-primary:hover{box-shadow:0 18px 34px rgba(27,94,32,.34)}
+.btn-wood{background:linear-gradient(135deg,#8D6E63,#6D4C41);color:#F5EEDD;box-shadow:0 14px 26px rgba(109,76,65,.26)}
+.btn-ghost{background:rgba(27,94,32,.06);color:var(--green-800);border-color:var(--line)}
+.btn-ghost:hover{background:rgba(27,94,32,.12)}
+.btn-danger{background:linear-gradient(135deg,#C62828,#8E1B1B);color:#FDECEA;box-shadow:0 14px 26px rgba(198,40,40,.24)}
+.btn-sm{min-height:40px;padding:8px 15px;font-size:.8rem;border-radius:12px}
+.btn-xs{min-height:34px;padding:6px 12px;font-size:.74rem;border-radius:10px}
+.btn-block{width:100%}
+.btn[disabled]{opacity:.42;cursor:not-allowed;transform:none;box-shadow:none}
+
+/* ---------- FORM ---------- */
+.input{
+  width:100%;min-height:48px;padding:12px 15px;border-radius:var(--r-sm);
+  border:1.5px solid rgba(27,94,32,.16);background:#FFFDF7;color:var(--ink);
+  font-size:.9rem;font-family:inherit;transition:border-color .2s, box-shadow .2s;
+}
+.input::placeholder{color:#9AA8A0}
+.input:focus{outline:none;border-color:var(--green-700);box-shadow:0 0 0 4px rgba(165,214,167,.42)}
+.input[disabled]{background:#F1EBDD;color:#98A69B}
+select.input{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231B5E20' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center;background-size:16px;padding-right:38px}
+.field-label{font-size:.76rem;font-weight:600;color:var(--muted);margin-bottom:6px;display:block;letter-spacing:.02em}
+
+/* ---------- LAYOUT HELPERS ---------- */
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.row-stretch{display:flex;gap:10px;flex-wrap:wrap}
+.row-stretch>*{flex:1 1 150px;min-width:0}
+.grid{display:grid;gap:18px}
+.cols-2{grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
+.cols-3{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.divider{height:1px;background:var(--line);margin:16px 0}
+.stack{display:flex;flex-direction:column;gap:12px}
+.muted{color:var(--muted);font-size:.82rem}
+.tiny{font-size:.72rem;color:var(--muted)}
+
+/* ---------- STATS ---------- */
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.stat{
+  background:#FFFDF7;border:1px solid var(--line);border-radius:var(--r-md);padding:14px;
+  box-shadow:var(--shadow-sm);transition:transform .2s ease, box-shadow .2s ease;
+}
+.stat:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.stat-label{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.stat-value{font-size:1.02rem;font-weight:700;color:var(--green-800);margin-top:4px;word-break:break-word}
+
+/* ---------- WALLET ---------- */
+.wallet-card{
+  position:relative;overflow:hidden;color:#F5EEDD;border-radius:var(--r-lg);padding:24px;
+  background:linear-gradient(140deg,#1B5E20 0%,#175019 48%,#4E342E 130%);
+  box-shadow:var(--shadow-lg);
+}
+.wallet-card::after{
+  content:'';position:absolute;right:-50px;bottom:-70px;width:200px;height:200px;border-radius:50%;
+  background:radial-gradient(circle at 40% 40%, rgba(165,214,167,.42), transparent 68%);
+}
+.wallet-label{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(200,230,200,.72);font-weight:600}
+.wallet-amount{font-size:clamp(1.7rem,7vw,2.3rem);font-weight:800;letter-spacing:-.5px;margin-top:6px;font-variant-numeric:tabular-nums}
+.wallet-sub{font-size:.76rem;color:rgba(200,230,200,.72);margin-top:4px}
+.wallet-chip{
+  display:inline-flex;align-items:center;gap:7px;margin-top:14px;padding:6px 13px;border-radius:99px;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16);font-size:.74rem;font-weight:500;
+}
+
+/* ---------- LISTS ---------- */
+.list{display:flex;flex-direction:column;gap:10px}
+.list-item{
+  display:flex;align-items:center;gap:12px;padding:13px 15px;border-radius:var(--r-md);
+  background:#FFFDF7;border:1px solid var(--line);box-shadow:var(--shadow-sm);
+  transition:transform .18s ease, box-shadow .18s ease;
+}
+.list-item:hover{transform:translateY(-1px);box-shadow:var(--shadow-md)}
+.list-main{min-width:0;flex:1 1 auto}
+.list-title{font-size:.87rem;font-weight:600;color:var(--ink);overflow-wrap:anywhere}
+.list-sub{font-size:.74rem;color:var(--muted)}
+.list-amount{font-weight:700;font-size:.86rem;white-space:nowrap}
+.amount-plus{color:var(--green-700)}
+.amount-minus{color:#B3403A}
+.empty{
+  padding:18px;border-radius:var(--r-md);text-align:center;font-size:.82rem;color:var(--muted);
+  border:1.5px dashed rgba(27,94,32,.2);background:rgba(255,253,247,.6);
+}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:99px;font-size:.7rem;font-weight:600;letter-spacing:.02em}
+.pill-green{background:rgba(27,94,32,.1);color:var(--green-800)}
+.pill-wood{background:rgba(109,76,65,.12);color:var(--wood-dark)}
+.pill-warn{background:rgba(230,145,56,.16);color:#8A5A15}
+.pill-red{background:rgba(198,40,40,.12);color:#A52424}
+
+/* ---------- QUIZ ---------- */
+.quiz-bar{height:9px;border-radius:99px;background:rgba(27,94,32,.1);overflow:hidden;margin:14px 0 16px}
+.quiz-bar span{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#A5D6A7,#2E7D32);transition:width .45s cubic-bezier(.2,.8,.3,1)}
+.question-box{
+  padding:18px;border-radius:var(--r-md);background:linear-gradient(180deg,#FFFDF7,#F5EFDF);
+  border:1px solid var(--line);box-shadow:inset 0 1px 0 #fff;margin-bottom:14px;
+}
+.question-text{font-size:.98rem;font-weight:500;color:var(--ink);line-height:1.5}
+.question-meta{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.feedback{min-height:22px;font-size:.82rem;font-weight:600;margin-top:10px}
+.feedback.ok{color:var(--green-700)}
+.feedback.bad{color:#B3403A}
+
+/* ---------- CHESS ---------- */
+.board-wrap{display:flex;flex-direction:column;align-items:center;gap:14px}
+.board{
+  display:grid;grid-template-columns:repeat(8,1fr);width:min(92vw,440px);aspect-ratio:1;
+  border-radius:var(--r-md);overflow:hidden;border:8px solid #6D4C41;
+  box-shadow:0 24px 48px rgba(27,94,32,.24), inset 0 0 0 2px rgba(0,0,0,.12);
+  font-size:calc(min(92vw,440px) / 9.2);
+}
+.sq{
+  position:relative;display:grid;place-items:center;border:0;padding:0;margin:0;
+  cursor:pointer;background:transparent;transition:box-shadow .15s ease;
+}
+.sq.light{background:#F3E9D6}
+.sq.dark{background:linear-gradient(150deg,#7C574A,#5B4038)}
+.sq.move::after{content:'';position:absolute;width:26%;height:26%;border-radius:50%;background:rgba(27,94,32,.42);pointer-events:none}
+.sq.dark.move::after{background:rgba(165,214,167,.8)}
+.sq.capture::after{content:'';position:absolute;inset:6%;border-radius:50%;border:3px solid rgba(27,94,32,.5);pointer-events:none}
+.sq.dark.capture::after{border-color:rgba(165,214,167,.9)}
+.sq.sel{box-shadow:inset 0 0 0 3px #A5D6A7}
+.sq.last{box-shadow:inset 0 0 0 3px rgba(165,214,167,.6)}
+.sq.check{box-shadow:inset 0 0 0 3px #E06B6B}
+.pc{line-height:1;font-size:1em;font-variant-emoji:text;-webkit-font-smoothing:antialiased}
+.pc-w{color:#FFFBF0;-webkit-text-stroke:1.4px #4E342E;text-shadow:0 1px 2px rgba(0,0,0,.28)}
+.pc-b{color:#2B2118;-webkit-text-stroke:1px #0D0906;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.chess-status{
+  display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:var(--r-md);
+  background:rgba(27,94,32,.07);border:1px solid var(--line);font-size:.85rem;font-weight:600;color:var(--green-800);
+}
+.chess-status.thinking{background:rgba(109,76,65,.1);color:var(--wood-dark)}
+.chess-status.warn{background:rgba(198,40,40,.1);color:#A52424}
+
+/* ---------- GARDEN ---------- */
+.plot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px}
+.plot{
+  position:relative;border-radius:var(--r-md);padding:14px;min-height:150px;display:flex;flex-direction:column;
+  justify-content:space-between;border:1px solid rgba(109,76,65,.22);
+  background:linear-gradient(180deg,#F6EFDF 0%,#E9DCC4 100%);
+  box-shadow:inset 0 2px 8px rgba(109,76,65,.12), var(--shadow-sm);
+  transition:transform .2s ease, box-shadow .2s ease;
+}
+.plot:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.plot.empty-plot{background:repeating-linear-gradient(45deg,#F2EAD8,#F2EAD8 10px,#EDE3CC 10px,#EDE3CC 20px);align-items:center;justify-content:center;text-align:center;color:var(--muted);font-size:.76rem}
+.plot-plant{font-size:1.5rem;font-weight:700;color:var(--green-800)}
+.plot-name{font-size:.82rem;font-weight:600;color:var(--ink);margin-bottom:4px}
+.plot-timer{font-size:.72rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.plot-ready{color:var(--green-700);font-weight:700}
+
+/* ---------- LEADERBOARD ---------- */
+.lb-row{display:flex;align-items:center;gap:12px;padding:12px 15px;border-radius:var(--r-md);background:#FFFDF7;border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+.lb-row.me{background:linear-gradient(135deg,#E8F5E9,#D6EBD7);border-color:rgba(27,94,32,.28)}
+.lb-rank{width:30px;height:30px;flex:0 0 30px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:.8rem;background:rgba(27,94,32,.1);color:var(--green-800)}
+.lb-rank.r1{background:linear-gradient(135deg,#F7D97A,#D9A82B);color:#4A3608}
+.lb-rank.r2{background:linear-gradient(135deg,#E3E3E3,#B9B9B9);color:#3A3A3A}
+.lb-rank.r3{background:linear-gradient(135deg,#E5B78C,#C08552);color:#3F2711}
+
+/* ---------- TOAST ---------- */
+.toast-stack{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:120;display:flex;flex-direction:column;gap:10px;align-items:center;width:min(92vw,420px);pointer-events:none}
+.toast{
+  display:flex;align-items:center;gap:10px;padding:13px 18px;border-radius:16px;width:100%;
+  background:linear-gradient(135deg,#1B5E20,#123E14);color:#F5EEDD;font-size:.84rem;font-weight:500;
+  box-shadow:0 20px 40px rgba(18,62,20,.34);animation:toastIn .3s cubic-bezier(.2,.8,.3,1) both;
+}
+.toast.error{background:linear-gradient(135deg,#8E1B1B,#5E1111)}
+.toast.out{animation:toastOut .3s ease forwards}
+@keyframes toastIn{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes toastOut{to{opacity:0;transform:translateY(10px) scale(.97)}}
+
+/* ---------- MOBILE ---------- */
+.topbar{display:none}
+.backdrop{display:none}
+@media (max-width:980px){
+  body{padding-bottom:env(safe-area-inset-bottom)}
+  .shell{padding:0 14px 96px;gap:0;flex-direction:column}
+  .topbar{
+    display:flex;align-items:center;gap:12px;width:100%;position:sticky;top:0;z-index:50;
+    padding:12px 4px;margin-bottom:10px;
+    background:rgba(245,238,221,.88);backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-title{font-weight:700;color:var(--green-800);font-size:.95rem;flex:1 1 auto}
+  .topbar-balance{font-size:.78rem;font-weight:700;color:var(--green-800);background:rgba(27,94,32,.1);padding:6px 12px;border-radius:99px;white-space:nowrap}
+  .icon-btn{
+    width:46px;height:46px;flex:0 0 46px;border-radius:14px;border:1px solid var(--line);
+    display:grid;place-items:center;background:#FFFDF7;color:var(--green-800);cursor:pointer;
+    box-shadow:var(--shadow-sm);
+  }
+  .sidebar{
+    position:fixed;top:0;left:0;height:100dvh;max-height:100dvh;width:min(84vw,300px);flex:0 0 auto;
+    border-radius:0 26px 26px 0;transform:translateX(-104%);transition:transform .34s cubic-bezier(.4,0,.2,1);
+    z-index:80;padding-top:20px;box-shadow:0 0 60px rgba(0,0,0,.4);
+  }
+  .sidebar.open{transform:translateX(0)}
+  .side-close{display:grid;width:40px;height:40px;flex:0 0 40px;border-radius:12px;border:1px solid rgba(255,255,255,.18);
+    background:rgba(255,255,255,.1);color:#EAF6E9;cursor:pointer;place-items:center}
+  .backdrop{display:block;position:fixed;inset:0;background:rgba(12,32,14,.52);backdrop-filter:blur(3px);
+    opacity:0;pointer-events:none;transition:opacity .3s ease;z-index:75}
+  .backdrop.show{opacity:1;pointer-events:auto}
+  .card{padding:18px;border-radius:20px}
+  .content{gap:16px}
+  .btn{min-height:50px;font-size:.9rem}
+  .btn-sm{min-height:44px}
+  .btn-xs{min-height:40px}
+}
+@media (max-width:420px){
+  .board{font-size:calc(min(92vw,440px) / 9.6)}
+  .stat-value{font-size:.94rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms !important;transition-duration:.01ms !important}
+}
+</style>
+</head>
+<body>
+
+<svg class="svg-sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.8 12 4l8 6.8V20a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></symbol>
+  <symbol id="i-quiz" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
+  <symbol id="i-chess" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17h16l-1.3-8.6-4.2 3.3L12 5l-2.5 6.7-4.2-3.3z"/><path d="M4 20h16"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/><circle cx="17" cy="14.5" r="1.1"/></symbol>
+  <symbol id="i-garden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-8"/><path d="M12 13c0-3.2 2.6-5.8 6.4-6.4C18.4 9.8 15.8 12.4 12 13z"/><path d="M12 15.5c0-2.7-2.2-4.9-5.4-5.4C6.6 13.1 8.8 15.3 12 15.5z"/></symbol>
+  <symbol id="i-shop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.1 12H6.1z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+  <symbol id="i-business" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V5.6A1.6 1.6 0 0 1 10.6 4h2.8A1.6 1.6 0 0 1 15 5.6V7"/><path d="M3 12.5h18"/></symbol>
+  <symbol id="i-bank" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 4l9 5.5"/><path d="M5.5 10.5v7M9.7 10.5v7M14.3 10.5v7M18.5 10.5v7"/><path d="M3 20h18"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v4.5a4 4 0 0 1-8 0z"/><path d="M8 5H5.5A2.5 2.5 0 0 0 8 9.5M16 5h2.5A2.5 2.5 0 0 1 16 9.5"/><path d="M12 12.5V16"/><path d="M8.5 20h7l-.6-4h-5.8z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v6c0 4.4 2.9 7.4 7 9 4.1-1.6 7-4.6 7-9V6z"/><path d="M9.2 12.2 11.3 14.3 15 10"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8.5a4 4 0 0 1 8 0V11"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5v13l11-6.5z"/></symbol>
+  <symbol id="i-click" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4.5v8.2l2.2-1.9 1.9 4.6 1.9-.8-1.9-4.6h2.9z"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M9.6 10.2h4.8M9.6 13.8h4.8"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.7-6"/><path d="M20 4.5V10h-5.5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-coin-stack" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="7" rx="7.5" ry="3"/><path d="M4.5 7v5c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V7"/><path d="M4.5 12v5c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-5"/></symbol>
+</svg>
+
+<div class="backdrop" id="backdrop"></div>
+
+<header class="topbar">
+  <button class="icon-btn" id="menuToggle" data-action="drawer-open" aria-label="Buka menu">
+    <svg class="ic"><use href="#i-menu"></use></svg>
+  </button>
+  <span class="topbar-title">MiNamPulanto</span>
+  <span class="topbar-balance" id="topBalance">Rp 0</span>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar" aria-label="Menu utama">
+    <div class="side-brand">
+      <div class="brand-mark"><svg class="ic"><use href="#i-garden"></use></svg></div>
+      <div class="brand-text">
+        <b>MiNamPulanto</b>
+        <span>Plant Economy</span>
+      </div>
+      <button class="icon-btn side-close" data-action="drawer-close" aria-label="Tutup menu">
+        <svg class="ic"><use href="#i-close"></use></svg>
+      </button>
+    </div>
+    <div class="nav-group">Utama</div>
+    <button class="nav-item active" data-action="nav" data-view="home"><svg class="ic"><use href="#i-home"></use></svg>Home</button>
+    <div class="nav-group">Belajar &amp; Main</div>
+    <button class="nav-item" data-action="nav" data-view="quiz"><svg class="ic"><use href="#i-quiz"></use></svg>Quiz</button>
+    <button class="nav-item" data-action="nav" data-view="chess"><svg class="ic"><use href="#i-chess"></use></svg>Chess vs MiNam<span class="tag" id="chessNavTag">LOCK</span></button>
+    <div class="nav-group">Ekonomi</div>
+    <button class="nav-item" data-action="nav" data-view="wallet"><svg class="ic"><use href="#i-wallet"></use></svg>Wallet</button>
+    <button class="nav-item" data-action="nav" data-view="bank"><svg class="ic"><use href="#i-bank"></use></svg>Bank</button>
+    <button class="nav-item" data-action="nav" data-view="business"><svg class="ic"><use href="#i-business"></use></svg>Business</button>
+    <div class="nav-group">Taman &amp; Toko</div>
+    <button class="nav-item" data-action="nav" data-view="garden"><svg class="ic"><use href="#i-garden"></use></svg>Garden</button>
+    <button class="nav-item" data-action="nav" data-view="shop"><svg class="ic"><use href="#i-shop"></use></svg>Shop</button>
+    <div class="nav-group">Lainnya</div>
+    <button class="nav-item" data-action="nav" data-view="leaderboard"><svg class="ic"><use href="#i-trophy"></use></svg>Leaderboard</button>
+    <button class="nav-item" data-action="nav" data-view="account"><svg class="ic"><use href="#i-user"></use></svg>Register</button>
+    <button class="nav-item" data-action="nav" data-view="admin"><svg class="ic"><use href="#i-shield"></use></svg>Admin Panel</button>
+  </aside>
+
+  <main class="content" id="content">
+
+    <!-- ============ HOME ============ -->
+    <section class="view active" data-view="home">
+      <div class="card hero">
+        <span class="hero-kicker">MiNamPulanto Project</span>
+        <h1 class="hero-title">MiNamPulanto</h1>
+        <p class="hero-sub">Learn, Play &amp; Do Business</p>
+        <span class="hero-pill"><svg class="ic" style="width:15px;height:15px"><use href="#i-coin"></use></svg>1 Minadir = Rp 1</span>
+      </div>
+
+      <div class="grid cols-2">
+        <div class="card">
+          <div class="card-head">
+            <span class="card-icon"><svg class="ic"><use href="#i-clock"></use></svg></span>
+            <div><div class="card-title">Jam</div><div class="card-sub">Waktu lokal perangkatmu</div></div>
+          </div>
+          <div class="clock-wrap">
+            <div class="analog">
+              <div class="dial" id="clockDial">
+                <div class="hand hour" id="hourHand"></div>
+                <div class="hand minute" id="minuteHand"></div>
+                <div class="hand second" id="secondHand"></div>
+                <div class="cap"></div>
+              </div>
+            </div>
+            <div class="digital" id="digitalClock">--:--:--</div>
+            <div class="date-line" id="dateDisplay">Memuat tanggal...</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-icon"><svg class="ic"><use href="#i-coin-stack"></use></svg></span>
+            <div><div class="card-title">Ringkasan</div><div class="card-sub">Status pemain saat ini</div></div>
+          </div>
+          <div class="stat-grid" id="homeStats"></div>
+          <div class="divider"></div>
+          <div class="row">
+            <button class="btn btn-primary btn-sm" data-action="nav" data-view="quiz"><svg class="ic" style="width:16px;height:16px"><use href="#i-play"></use></svg>Mulai Quiz</button>
+            <button class="btn btn-ghost btn-sm" data-action="nav" data-view="garden"><svg class="ic" style="width:16px;height:16px"><use href="#i-garden"></use></svg>Ke Garden</button>
+            <button class="btn btn-ghost btn-sm" data-action="nav" data-view="wallet"><svg class="ic" style="width:16px;height:16px"><use href="#i-wallet"></use></svg>Wallet</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="card-icon card-icon--wood"><svg class="ic"><use href="#i-shield"></use></svg></span>
+          <div><div class="card-title">Cara Bermain</div><div class="card-sub">Ringkas dan jelas</div></div>
+        </div>
+        <div class="card-body">
+          <p><b>Quiz</b> - 10 soal per sesi. Jawaban benar memberi hadiah Rp 50.000 sampai Rp 100.000, jawaban salah tetap Rp 10.000. Uang langsung masuk ke Wallet.</p>
+          <p><b>Garden &amp; Shop</b> - beli bibit, tanam, siram, lalu panen untuk menambah saldo.</p>
+          <p><b>Business &amp; Bank</b> - mulai usaha dan simpan saldo di bank untuk bunga harian.</p>
+          <p><b>Chess vs MiNam</b> - terkunci sampai admin menyetujui aksesnya di Admin Panel.</p>
+        </div>
+        <div class="divider"></div>
+        <div class="tiny" id="storageNote"></div>
+      </div>
+    </section>
+
+    <!-- ============ ACCOUNT ============ -->
+    <section class="view" data-view="account">
+      <div class="card">
+        <div class="card-head">
+          <span class="card-icon"><svg class="ic"><use href="#i-user"></use></svg></span>
+          <div><div class="card-title">Register &amp; Masuk</div><div class="card-sub">Identitas pemain untuk Leaderboard</div></div>
+        </div>
+        <div id="accountBody"></div>
+      </div>
+    </section>
+
+    <!-- ============ QUIZ ============ -->
+    <section class="view" data-view="quiz">
+      <div class="card">
+        <div class="card-head">
+          <span class="card-icon"><svg class="ic"><use href="#i-quiz"></use></svg></span>
+          <div><div class="card-title">Jawab Soal</div><div class="card-sub">10 soal per sesi, soal acak tiap sesi</div></div>
+        </div>
+        <div class="row-stretch" style="margin-bottom:6px">
+          <div>
+            <label class="field-label" for="quizLevel">Level soal</label>
+            <select class="input" id="quizLevel">
+              <option value="Campuran">Campuran</option>
+              <option value="Mudah">Mudah (+Rp 50.000)</option>
+              <option value="Sedang">Sedang (+Rp 75.000)</option>
+              <option value="Sulit">Sulit (+Rp 100.000)</option>
+            </select>
+          </div>
+          <div style="display:flex;align-items:flex-end">
+            <button class="btn btn-primary btn-block" data-action="quiz-start" id="startQuizBtn">
+              <svg class="ic" style="width:17px;height:17px"><use href="#i-play"></use></svg>Mulai Sesi
+            </button>
+          </div>
+        </div>
+        <div class="quiz-bar"><span id="quizBar"></span></div>
+        <div class="question-box">
+          <div class="question-meta" id="quizMeta"></div>
+          <div class="question-text" id="quizQuestion">Tekan "Mulai Sesi" untuk memulai.</div>
+        </div>
+        <label class="field-label" for="quizAnswer">Jawaban singkat (1-2 kata, hitungan pakai angka)</label>
+        <input class="input" type="text" id="quizAnswer" placeholder="Tulis jawabanmu di sini..." autocomplete="off" inputmode="text" disabled>
+        <div class="row" style="margin-top:12px">
+          <button class="btn btn-primary" data-action="quiz-submit" id="quizSubmit" disabled>
+            <svg class="ic" style="width:17px;height:17px"><use href="#i-check"></use></svg>Kirim Jawaban
+          </button>
+          <button class="btn btn-ghost" data-action="quiz-skip" id="quizSkip" disabled>Lewati</button>
+        </div>
+        <div class="feedback" id="quizFeedback"></div>
+        <div class="divider"></div>
+        <div class="stat-grid" id="quizStats"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="card-icon card-icon--wood"><svg class="ic"><use href="#i-click"></use></svg></span>
+          <div><div class="card-title">Jawab Soal Bareng</div><div class="card-sub">Mode latihan lokal, tanpa server</div></div>
+        </div>
+        <div class="card-body">
+          <p>Main bareng teman: soal sama, waktu sama, skor tampil langsung. Poin mudah 10, sedang 20, sulit 30. Hadiah benar Rp 50.000 / Rp 75.000 / Rp 100.000, salah atau dilewati Rp 10.000. Saat waktu habis jawaban otomatis terkirim.</p>
+        </div>
+        <div class="row-stretch">
+          <div>
+            <label class="field-label" for="roomCodeInput">Kode room (4 huruf)</label>
+            <input class="input" id="roomCodeInput" maxlength="4" placeholder="ABCD" autocomplete="off" style="text-transform:uppercase;letter-spacing:.3em;font-weight:600">
+          </div>
+          <div style="display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap">
+            <button class="btn btn-primary" data-action="room-create">Buat Room</button>
+            <button class="btn btn-ghost" data-action="room-join">Gabung</button>
+          </div>
+        </div>
+        <div id="roomPanel" style="margin-top:16px"></div>
+      </div>
+    </section>
+
+    <!-- ============ CHESS ============ -->
+    <section class="view" data-view="chess">
+      <div class="card" id="chessLockCard">
+        <div class="card-head">
+          <span class="card-icon card-icon--wood"><svg class="ic"><use href="#i-lock"></use></svg></span>
+          <div><div class="card-title">Chess Terkunci</div><div class="card-sub">Menunggu persetujuan admin</div></div>
+        </div>
+        <div class="card-body">
+          <p id="chessLockNote">Akses Chess vs MiNam belum dibuka.</p>
+          <p class="tiny">Buka Admin Panel, masukkan password admin, lalu aktifkan "Setujui Akses Chess".</p>
+        </div>
+        <div class="row">
+          <span class="pill pill-warn"><svg class="ic" style="width:13px;height:13px"><use href="#i-lock"></use></svg>Terkunci</span>
+          <button class="btn btn-ghost btn-sm" data-action="nav" data-view="admin">Buka Admin Panel</button>
+        </div>
+      </div>
+
+      <div class="card" id="chessGameCard" hidden>
+        <div class="card-head">
+          <span class="card-icon card-icon--wood"><svg class="ic"><use href="#i-chess"></use></svg></span>
+          <div><div class="card-title">Chess vs MiNam</div><div class="card-sub">Kamu putih, MiNam hitam</div></div>
+        </div>
+        <div class="row" style="margin-bottom:14px">
+          <div style="flex:1 1 170px;min-width:0">
+            <label class="field-label" for="chessLevel">Kesulitan MiNam</label>
+            <select class="input" id="chessLevel">
+              <option value="1">Santai</option>
+              <option value="2" selected>Normal</option>
+              <option value="3">Sulit</option>
+            </select>
+          </div>
+          <div style="display:flex;align-items:flex-end">
+            <button class="btn btn-wood" data-action="chess-new">
+              <svg class="ic" style="width:17px;height:17px"><use href="#i-refresh"></use></svg>Game Baru
+            </button>
+          </div>
+        </div>
+        <div class="chess-status" id="chessStatus" style="margin-bottom:14px">
+          <svg class="ic" style="width:17px;height:17px"><use href="#i-chess"></use></svg>
+          <span id="chessStatusText">Giliran kamu (putih).</span>
+        </div>
+        <div class="board-wrap">
+          <div class="board" id="chessBoard" role="grid" aria-label="Papan catur"></div>
+          <div class="tiny" id="chessNote">Ketuk buah catur untuk melihat langkah legal, lalu ketuk kotak tujuan. Promosi otomatis menjadi Ratu.</div>
+        </div>
+        <div class="divider"></div>
+        <div class="stat-grid" id="chessStats"></div>
+      </div>
+    </section>
+
+    <!-- ============ WALLET ============ -->
+    <section class="view" data-view="wallet">
+      <div class="wallet-card">
+        <div class="wallet-label">Saldo Dompet Digital</div>
+        <div class="wallet-amount" id="walletBalance">Rp 0</div>
+        <div class="wallet-sub">1 Minadir = Rp 1</div>
+        <div class="wallet-chip"><svg class="ic" style="width:14px;height:14px"><use href="#i-coin"></use></svg>Total kekayaan: <b id="walletTotal">Rp 0</b></div>
+      </div>
+      <div class="stat-grid" id="walletStats"></div>
+      <div class="card">
+        <div class="card-head">
+          <span class="card-icon"><svg class="ic"><use href="#i-wallet"></use></svg></span>
+          <div><div class="card-title">Riwayat Transaksi</div><div class="card-sub">60 transaksi terakhir</div></div>
+        </div>
+        <div class="list" id="txList"></div>
+      </div>
+    </section>
+
+    <!-- ============ GARDEN ============ -->
+    <section class="view" data-view="garden">
+      <div class="card">
+        <div class="card-head">
+          <span class="card-icon"><svg class="ic"><use href="#i-garden"></use></svg></span>
+          <div><div class="card-title">Taman Premium</div><div class="card-sub">Tanam, siram, lalu panen</div></div>
+        </div>
+        <div class="stat-grid" id="gardenStats" style="margin-bottom:16px"></div>
+        <div class="plot-grid" id="gardenPlots"></div>
+        <div class="divider"></div>
+        <div class="row">
+          <div style="flex:1 1 180px;min-width:0">
+            <label class="field-label" for="plantSeed">Pilih bibit dari stok</label>
+            <select class="input" id="plantSeed"></select>
+          </div>
+          <div style="display:flex;align-items:flex-end">
+            <button class="btn btn-primary" data-action="garden-plant">Tanam di Petak Kosong</button>
+          </div>
+        </div>
+        <div class="tiny" style="margin-top:10px">Stok bibit dibeli di Shop. Pupuk mempercepat panen seketika.</div>
+      </div>
+    </section>
+
+    <!-- ============ SHOP ============ -->
+    <section class="view" data-view="shop">
+      <div class="card">
+        <div class="card-head">
+          <span class="card-icon"><svg class="ic"><use href="#i-shop"></use></svg></span>
+          <div><div class="card-title">Shop</div><div class="card-sub">Bibit, pupuk, dan upgrade kebun</div></div>
+        </div>
+        <div class="list" id="shopList"></div>
+        <div class="divider"></div>
+        <div class="row">
+          <span class="pill pill-green">Saldo: <b id="shopBalance">Rp 0</b></span>
+          <span class="pill pill-wood">Petak kebun: <b id="shopPlots">6</b></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BUSINESS ============ -->
+    <section class="view" data-view="business">
+      <div class="card">
+        <div class="card-head">
+          <span class="card-icon"><svg class="ic"><use href="#i-business"></use></svg></span>
+          <div><div class="card-title">Bisnis &amp; Perusahaan</div><div class="card-sub">Komisi harian masuk otomatis ke saldo</div></div>
+        </div>
+        <div class="card-body">
+          <p>Pilih bidang usaha lalu mulai bisnis. Boleh punya lebih dari satu usaha di tiap bidang. Perusahaan tidak bisa dihapus, tetapi bisa dijual ke teman (50%-90% nilai investasi).</p>
+        </div>
+        <div class="row-stretch" style="margin-top:12px">
+          <div>
+            <label class="field-label" for="businessType">Bidang usaha</label>
+            <select class="input" id="businessType"></select>
+          </div>
+          <div style="display:flex;align-items:flex-end">
+            <button class="btn btn-primary btn-block" data-action="biz-start">Mulai Bisnis</button>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="card-sub" style="margin-bottom:10px">Bisnis Kamu</div>
+        <div class="list" id="bizList"></div>
+        <div class="divider"></div>
+        <div class="row" style="justify-content:space-between">
+          <div class="card-sub">Tawaran Masuk</div>
+          <button class="btn btn-ghost btn-xs" data-action="offers-refresh">Minta Penawaran</button>
+        </div>
+        <div class="list" id="offerList" style="margin-top:10px"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="card-icon card-icon--wood"><svg class="ic"><use href="#i-home"></use></svg></span>
+          <div><div class="card-title">Aset &amp; Properti</div><div class="card-sub">Harga acuan rata-rata pasar Indonesia</div></div>
+        </div>
+        <div class="row" style="margin-bottom:12px">
+          <div style="flex:1 1 180px;min-width:0">
+            <label class="field-label" for="assetCategory">Kategori</label>
+            <select class="input" id="assetCategory">
+              <option value="rumah">Rumah</option>
+              <option value="mobil">Mobil</option>
+              <option value="motor">Motor</option>
+            </select>
+          </div>
+          <div style="display:flex;align-items:flex-end">
+            <button class="btn btn-ghost" data-action="asset-show">Lihat Harga</button>
+          </div>
+        </div>
+        <div class="list" id="assetPriceList"></div>
+        <div class="divider"></div>
+        <div class="card-sub" style="margin-bottom:10px">Aset Kamu</div>
+        <div class="list" id="assetList"></div>
+      </div>
+    </section>
+
+    <!-- ============ BANK ============ -->
+    <section class="view" data-view="bank">
+      <div class="card">
+        <div class="card-head">
+          <span class="card-icon"><svg class="ic"><use href="#i-bank"></use></svg></span>
+          <div><div class="card-title">Bank MiNamPulanto</div><div class="card-sub">Tabungan berbunga harian</div></div>
+        </div>
+        <div class="stat-grid" id="bankStats" style="margin-bottom:16px"></div>
+        <label class="field-label" for="bankAmount">Nominal</label>
+        <input class="input" id="bankAmount" type="number" min="1" step="1000" placeholder="Contoh: 50000" inputmode="numeric">
+        <div class="row" style="margin-top:12px">
+          <button class="btn btn-primary" data-action="bank-deposit">Setor</button>
+          <button class="btn btn-ghost" data-action="bank-withdraw">Tarik</button>
+          <button class="btn btn-wood" data-action="bank-collect">Klaim Bunga</button>
+        </div>
+        <div class="tiny" style="margin-top:12px">Bunga dihitung dari waktu nyata (per hari penuh). Setor atau tarik akan menghitung bunga berjalan lebih dulu.</div>
+      </div>
+    </section>
+
+    <!-- ============ LEADERBOARD ============ -->
+    <section class="view" data-view="leaderboard">
+      <div class="card">
+        <div class="card-head">
+          <span class="card-icon card-icon--wood"><svg class="ic"><use href="#i-trophy"></use></svg></span>
+          <div><div class="card-title">Leaderboard</div><div class="card-sub">Peringkat kekayaan pemain</div></div>
+        </div>
+        <div class="list" id="leaderboardList"></div>
+      </div>
+    </section>
+
+    <!-- ============ ADMIN ============ -->
+    <section class="view" data-view="admin">
+      <div class="card" id="adminGate">
+        <div class="card-head">
+          <span class="card-icon card-icon--wood"><svg class="ic"><use href="#i-shield"></use></svg></span>
+          <div><div class="card-title">Admin Panel</div><div class="card-sub">Butuh password admin</div></div>
+        </div>
+        <label class="field-label" for="adminPass">Password admin</label>
+        <input class="input" id="adminPass" type="password" placeholder="Masukkan password admin" autocomplete="off" inputmode="numeric">
+        <div class="row" style="margin-top:12px">
+          <button class="btn btn-primary" data-action="admin-unlock">
+            <svg class="ic" style="width:17px;height:17px"><use href="#i-lock"></use></svg>Buka Panel
+          </button>
+        </div>
+        <div class="feedback" id="adminFeedback"></div>
+      </div>
+
+      <div class="card" id="adminPanel" hidden>
+        <div class="card-head">
+          <span class="card-icon"><svg class="ic"><use href="#i-shield"></use></svg></span>
+          <div><div class="card-title">Pengaturan Admin</div><div class="card-sub">Semua perubahan langsung tersimpan</div></div>
+        </div>
+
+        <div class="list-item">
+          <div class="list-main">
+            <div class="list-title">Setujui Akses Chess</div>
+            <div class="list-sub">Pemain bisa membuka Chess vs MiNam setelah disetujui.</div>
+          </div>
+          <button class="btn btn-sm btn-ghost" data-action="admin-toggle-chess" id="chessToggleBtn">Aktifkan</button>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="row-stretch">
+          <div>
+            <label class="field-label" for="adminWallet">Saldo wallet (Rp)</label>
+            <input class="input" id="adminWallet" type="number" min="0" step="1000" inputmode="numeric">
+          </div>
+          <div>
+            <label class="field-label" for="adminBank">Saldo bank (Rp)</label>
+            <input class="input" id="adminBank" type="number" min="0" step="1000" inputmode="numeric">
+          </div>
+        </div>
+        <div class="row-stretch" style="margin-top:12px">
+          <div>
+            <label class="field-label" for="adminRate">Bunga bank per hari (%)</label>
+            <input class="input" id="adminRate" type="number" min="0" max="100" step="0.1" inputmode="decimal">
+          </div>
+          <div>
+            <label class="field-label" for="adminMult">Pengali hadiah quiz</label>
+            <input class="input" id="adminMult" type="number" min="0.1" max="20" step="0.1" inputmode="decimal">
+          </div>
+        </div>
+        <div class="row" style="margin-top:14px">
+          <button class="btn btn-primary" data-action="admin-save">
+            <svg class="ic" style="width:17px;height:17px"><use href="#i-check"></use></svg>Simpan Pengaturan
+          </button>
+          <button class="btn btn-wood" data-action="admin-lock">Kunci Panel</button>
+          <button class="btn btn-danger" data-action="admin-reset">Reset Semua Data</button>
+        </div>
+        <div class="feedback" id="adminSaveFeedback"></div>
+        <div class="divider"></div>
+        <div class="stat-grid" id="adminStats"></div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<div class="toast-stack" id="toastStack"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* =========================================================
+   0. UTIL
+   ========================================================= */
+var $ = function(sel, root){ return (root || document).querySelector(sel); };
+var $$ = function(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+
+function esc(str){
+  return String(str).replace(/[&<>"']/g, function(m){
+    return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m];
+  });
+}
+function rupiah(n){
+  n = Math.round(Number(n) || 0);
+  return 'Rp ' + n.toLocaleString('id-ID');
+}
+function clamp(n, lo, hi){ return Math.min(hi, Math.max(lo, n)); }
+function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+function pad2(n){ return n < 10 ? '0' + n : '' + n; }
+function duration(ms){
+  var s = Math.max(0, Math.ceil(ms / 1000));
+  if (s < 60) return s + 'd';
+  var m = Math.floor(s / 60);
+  if (m < 60) return m + 'm ' + pad2(s % 60) + 'd';
+  var h = Math.floor(m / 60);
+  return h + 'j ' + pad2(m % 60) + 'm';
+}
+function svg(name, size){
+  var s = size || 18;
+  return '<svg class="ic" style="width:' + s + 'px;height:' + s + 'px"><use href="#i-' + name + '"></use></svg>';
+}
+
+/* =========================================================
+   1. SAFE STORAGE (localStorage dengan fallback memori)
+   ========================================================= */
+var Store = (function(){
+  var memory = {};
+  var usable = false;
+  try {
+    var probe = '__mnp_probe__';
+    window.localStorage.setItem(probe, '1');
+    window.localStorage.removeItem(probe);
+    usable = true;
+  } catch (e) { usable = false; }
+  return {
+    available: usable,
+    get: function(key, fallback){
+      try {
+        var raw = usable ? window.localStorage.getItem(key) : (memory.hasOwnProperty(key) ? memory[key] : null);
+        if (raw === null || raw === undefined) return fallback;
+        var parsed = JSON.parse(raw);
+        return parsed === null ? fallback : parsed;
+      } catch (e) { return fallback; }
+    },
+    set: function(key, value){
+      try {
+        var raw = JSON.stringify(value);
+        if (usable) window.localStorage.setItem(key, raw);
+        else memory[key] = raw;
+        return true;
+      } catch (e) { return false; }
+    },
+    remove: function(key){
+      try {
+        if (usable) window.localStorage.removeItem(key);
+        else delete memory[key];
+      } catch (e) {}
+    }
+  };
+})();
+
+var STORAGE_KEY = 'mnp_state_v3';
+var DAY = 24 * 60 * 60 * 1000;
+var ADMIN_PASSWORD = '6628296';
+
+/* =========================================================
+   2. KATALOG GAME
+   ========================================================= */
+var SEEDS = {
+  mint:     { id:'mint',     name:'Daun Mint',      cost:5000,    growSec:30,   yield:9000 },
+  fern:     { id:'fern',     name:'Pakis Hias',     cost:15000,   growSec:90,   yield:31000 },
+  monstera: { id:'monstera', name:'Monstera',       cost:45000,   growSec:240,  yield:108000 },
+  orchid:   { id:'orchid',   name:'Anggrek Premium',cost:120000,  growSec:600,  yield:305000 },
+  bonsai:   { id:'bonsai',   name:'Bonsai Koleksi', cost:400000,  growSec:1800, yield:1150000 }
+};
+
+var BIZ_TYPES = {
+  warung: { id:'warung', name:'Warung',      invest:250000,  daily:12000 },
+  kafe:   { id:'kafe',   name:'Kafe',        invest:750000,  daily:42000 },
+  toko:   { id:'toko',   name:'Toko Online', invest:1500000, daily:95000 }
+};
+
+var ASSET_CATALOG = {
+  rumah: [
+    { name:'Rumah Subsidi',   price:185000000 },
+    { name:'Rumah Minimalis', price:450000000 },
+    { name:'Rumah Mewah',     price:1250000000 }
+  ],
+  mobil: [
+    { name:'Mobil Bekas',     price:65000000 },
+    { name:'MPV Keluarga',    price:280000000 },
+    { name:'Sedan Mewah',     price:900000000 }
+  ],
+  motor: [
+    { name:'Motor Bebek',     price:8500000 },
+    { name:'Motor Baru',      price:25000000 },
+    { name:'Motor Sport',     price:95000000 }
+  ]
+};
+
+var LEVEL_REWARD = { Mudah:50000, Sedang:75000, Sulit:100000 };
+var LEVEL_POINT  = { Mudah:10, Sedang:20, Sulit:30 };
+var WRONG_REWARD = 10000;
+
+var QUESTIONS = [
+  { lv:'Mudah',  q:'Berapa hasil 7 x 8?', a:['56'] },
+  { lv:'Mudah',  q:'Apa ibu kota Indonesia?', a:['jakarta','dki jakarta'] },
+  { lv:'Mudah',  q:'Berapa hasil 15 + 27?', a:['42'] },
+  { lv:'Mudah',  q:'Planet terbesar di tata surya?', a:['jupiter','yupiter'] },
+  { lv:'Mudah',  q:'Berapa hasil 100 - 37?', a:['63'] },
+  { lv:'Mudah',  q:'Hewan pemakan tumbuhan disebut?', a:['herbivora','herbivore'] },
+  { lv:'Mudah',  q:'Berapa hasil 9 x 9?', a:['81'] },
+  { lv:'Mudah',  q:'Lambang negara Indonesia adalah burung?', a:['garuda','garudapancasila'] },
+  { lv:'Mudah',  q:'Air membeku pada suhu berapa derajat Celsius?', a:['0','nol'] },
+  { lv:'Mudah',  q:'Bulan kemerdekaan Indonesia?', a:['agustus','8'] },
+  { lv:'Mudah',  q:'Berapa hasil 144 : 12?', a:['12'] },
+  { lv:'Mudah',  q:'Organ pernapasan manusia?', a:['paru paru','paruparu','paru-paru'] },
+
+  { lv:'Sedang', q:'Berapa hasil 12 x 13?', a:['156'] },
+  { lv:'Sedang', q:'Apa ibu kota Jepang?', a:['tokyo','tokio'] },
+  { lv:'Sedang', q:'Nilai phi hingga dua desimal?', a:['3.14','3,14'] },
+  { lv:'Sedang', q:'Sungai terpanjang di dunia?', a:['nil','sungai nil'] },
+  { lv:'Sedang', q:'Berapa 25% dari 480?', a:['120'] },
+  { lv:'Sedang', q:'Siapa penemu lampu pijar?', a:['edison','thomas edison'] },
+  { lv:'Sedang', q:'Zat hijau daun disebut?', a:['klorofil','chlorophyll'] },
+  { lv:'Sedang', q:'Berapa jumlah sisi segi enam?', a:['6','enam'] },
+  { lv:'Sedang', q:'Alat musik angklung berasal dari daerah?', a:['jawa barat','jawabarat'] },
+  { lv:'Sedang', q:'Berapa hasil 2 pangkat 10?', a:['1024'] },
+  { lv:'Sedang', q:'Satuan arus listrik adalah?', a:['ampere','amper'] },
+  { lv:'Sedang', q:'Gunung tertinggi di Indonesia?', a:['puncak jaya','puncakjaya','cartensz','carstensz'] },
+
+  { lv:'Sulit',  q:'Berapa akar dari 2025?', a:['45'] },
+  { lv:'Sulit',  q:'Filsuf Yunani penulis buku "Republic"?', a:['plato'] },
+  { lv:'Sulit',  q:'Unsur kimia dengan simbol Au?', a:['emas','gold','aurum'] },
+  { lv:'Sulit',  q:'Berapa hasil 17 x 23?', a:['391'] },
+  { lv:'Sulit',  q:'ASEAN berdiri pada tahun?', a:['1967'] },
+  { lv:'Sulit',  q:'Planet terdekat dengan Matahari?', a:['merkurius','mercury'] },
+  { lv:'Sulit',  q:'Apa ibu kota Australia?', a:['canberra'] },
+  { lv:'Sulit',  q:'Berapa jumlah diagonal segi delapan?', a:['20'] },
+  { lv:'Sulit',  q:'Siapa bapak proklamator Indonesia?', a:['soekarno','sukarno','bungkarno'] },
+  { lv:'Sulit',  q:'Berapa hasil 3! + 4!?', a:['30'] },
+  { lv:'Sulit',  q:'Satuan tekanan dalam SI?', a:['pascal','pa'] },
+  { lv:'Sulit',  q:'Danau terluas di Indonesia?', a:['toba','danau toba'] }
+];
+
+var NPCS = [
+  { name:'MiNam',   base:4200000, rate:320000 },
+  { name:'Pulanto', base:3100000, rate:240000 },
+  { name:'Rani',    base:2600000, rate:180000 },
+  { name:'Bagas',   base:1900000, rate:140000 },
+  { name:'Sinta',   base:1400000, rate:110000 },
+  { name:'Dimas',   base:900000,  rate:70000 },
+  { name:'Ayu',     base:520000,  rate:45000 }
+];
+
+/* =========================================================
+   3. STATE
+   ========================================================= */
+function defaultGarden(){
+  return { plots:[null,null,null,null,null,null], seeds:{}, fert:1 };
+}
+function defaultState(){
+  return {
+    createdAt: Date.now(),
+    account: null,
+    loggedIn: false,
+    wallet: 1000000,
+    bank: 0,
+    bankRate: 2,
+    bankLast: Date.now(),
+    transactions: [],
+    assets: [],
+    businesses: [],
+    garden: defaultGarden(),
+    quiz: { sessions:0, best:0, correct:0, total:0, rewardMult:1, session:null },
+    chess: { approved:false, wins:0, played:0 },
+    room: null,
+    offers: [],
+    pendingRoom: null
+  };
+}
+
+var state = defaultState();
+var adminUnlocked = false;
+var adminLockUntil = 0;
+
+function isPlainObject(v){
+  return v && typeof v === 'object' && !Array.isArray(v);
+}
+function deepMerge(base, patch){
+  var out = Array.isArray(base) ? base.slice() : Object.assign({}, base);
+  if (!isPlainObject(patch)) return out;
+  Object.keys(patch).forEach(function(k){
+    var bv = out[k], pv = patch[k];
+    if (isPlainObject(bv) && isPlainObject(pv)) out[k] = deepMerge(bv, pv);
+    else if (pv !== undefined && pv !== null) out[k] = pv;
+  });
+  return out;
+}
+
+function load(){
+  var saved = Store.get(STORAGE_KEY, null);
+  if (saved && isPlainObject(saved)) {
+    state = deepMerge(defaultState(), saved);
+  }
+  // sanity: struktur wajib
+  if (!state.garden || !Array.isArray(state.garden.plots)) state.garden = defaultGarden();
+  if (state.garden.plots.length < 6) {
+    while (state.garden.plots.length < 6) state.garden.plots.push(null);
+  }
+  if (!state.garden.seeds) state.garden.seeds = {};
+  if (typeof state.garden.fert !== 'number') state.garden.fert = 0;
+  if (!Array.isArray(state.transactions)) state.transactions = [];
+  if (!Array.isArray(state.assets)) state.assets = [];
+  if (!Array.isArray(state.businesses)) state.businesses = [];
+  if (!Array.isArray(state.offers)) state.offers = [];
+  if (!isPlainObject(state.chess)) state.chess = { approved:false, wins:0, played:0 };
+  state.chess.approved = state.chess.approved === true;
+  if (!isPlainObject(state.quiz)) state.quiz = { sessions:0, best:0, correct:0, total:0, rewardMult:1, session:null };
+  if (typeof state.quiz.rewardMult !== 'number' || !isFinite(state.quiz.rewardMult)) state.quiz.rewardMult = 1;
+  if (typeof state.wallet !== 'number' || !isFinite(state.wallet)) state.wallet = 0;
+  if (typeof state.bank !== 'number' || !isFinite(state.bank)) state.bank = 0;
+  if (typeof state.bankRate !== 'number' || !isFinite(state.bankRate)) state.bankRate = 2;
+  if (!isPlainObject(state.room)) state.room = null;
+}
+
+function persist(){
+  var ok = Store.set(STORAGE_KEY, state);
+  if (!ok) {
+    var note = $('#storageNote');
+    if (note) note.textContent = 'Penyimpanan browser tidak tersedia. Data hanya bertahan selama halaman ini terbuka.';
+  }
+}
+
+/* =========================================================
+   4. UANG & TRANSAKSI
+   ========================================================= */
+function addMoney(amount, desc){
+  amount = Math.round(Number(amount) || 0);
+  state.wallet += amount;
+  pushTransaction(desc, amount);
+  persist();
+  renderMoney();
+}
+function pushTransaction(desc, amount){
+  state.transactions.push({ desc: String(desc).slice(0, 120), amount: amount, at: Date.now() });
+  if (state.transactions.length > 60) state.transactions = state.transactions.slice(-60);
+}
+function totalWealth(){
+  var t = state.wallet + state.bank;
+  state.assets.forEach(function(a){ t += a.price || 0; });
+  state.businesses.forEach(function(b){
+    var d = BIZ_TYPES[b.type];
+    t += d ? d.invest : 0;
+  });
+  return t;
+}
+
+/* =========================================================
+   5. TOAST
+   ========================================================= */
+function toast(msg, kind){
+  var stack = $('#toastStack');
+  if (!stack) return;
+  var t = document.createElement('div');
+  t.className = 'toast' + (kind === 'error' ? ' error' : '');
+  t.innerHTML = svg(kind === 'error' ? 'close' : 'check', 18) + '<span>' + esc(msg) + '</span>';
+  stack.appendChild(t);
+  setTimeout(function(){
+    t.classList.add('out');
+    setTimeout(function(){ if (t.parentNode) t.parentNode.removeChild(t); }, 320);
+  }, 2600);
+}
+
+/* =========================================================
+   6. ROUTER / NAVIGASI
+   ========================================================= */
+var currentView = 'home';
+var VIEWS = ['home','account','quiz','chess','wallet','garden','shop','business','bank','leaderboard','admin'];
+
+function setView(name){
+  if (VIEWS.indexOf(name) === -1) name = 'home';
+  currentView = name;
+  $$('.view').forEach(function(v){
+    v.classList.toggle('active', v.getAttribute('data-view') === name);
+  });
+  $$('.nav-item').forEach(function(n){
+    n.classList.toggle('active', n.getAttribute('data-view') === name);
+  });
+  closeDrawer();
+  try {
+    if (window.location.hash !== '#/' + name) window.location.hash = '#/' + name;
+  } catch (e) {}
+  if (name === 'chess') renderChess();
+  if (name === 'admin') renderAdmin();
+  if (name === 'garden') renderGarden();
+  if (name === 'quiz') { renderQuiz(); renderRoom(); }
+  if (name === 'shop') renderShop();
+  if (name === 'business') { renderBusiness(); renderOffers(); renderAssetPrices(); renderAssets(); }
+  if (name === 'bank') renderBank();
+  if (name === 'leaderboard') renderLeaderboard();
+  if (name === 'account') renderAccount();
+  if (name === 'wallet') renderWallet();
+  try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+}
+
+function openDrawer(){
+  var sb = $('#sidebar'), bd = $('#backdrop');
+  if (sb) sb.classList.add('open');
+  if (bd) bd.classList.add('show');
+}
+function closeDrawer(){
+  var sb = $('#sidebar'), bd = $('#backdrop');
+  if (sb) sb.classList.remove('open');
+  if (bd) bd.classList.remove('show');
+}
+
+/* =========================================================
+   7. JAM (ANALOG + DIGITAL)
+   ========================================================= */
+function buildClockFace(){
+  var dial = $('#clockDial');
+  if (!dial) return;
+  var old = $$('.tick, .num', dial);
+  old.forEach(function(el){ el.parentNode.removeChild(el); });
+
+  for (var i = 0; i < 12; i++) {
+    var angle = i * 30 * Math.PI / 180;
+    var tick = document.createElement('span');
+    tick.className = 'tick' + (i % 3 === 0 ? ' major' : '');
+    tick.style.left = (50 + 42 * Math.sin(angle)) + '%';
+    tick.style.top = (50 - 42 * Math.cos(angle)) + '%';
+    tick.style.transform = 'translate(-50%,-50%) rotate(' + (i * 30) + 'deg)';
+    dial.appendChild(tick);
+
+    var num = document.createElement('span');
+    num.className = 'num';
+    num.textContent = i === 0 ? '12' : String(i);
+    num.style.left = (50 + 32 * Math.sin(angle)) + '%';
+    num.style.top = (50 - 32 * Math.cos(angle)) + '%';
+    num.style.transform = 'translate(-50%,-50%)';
+    dial.appendChild(num);
+  }
+}
+
+function tickClock(){
+  var now = new Date();
+  var ms = now.getMilliseconds();
+  var s = now.getSeconds() + ms / 1000;
+  var m = now.getMinutes() + s / 60;
+  var h = (now.getHours() % 12) + m / 60;
+
+  var hh = $('#hourHand'), mh = $('#minuteHand'), sh = $('#secondHand');
+  if (hh) hh.style.transform = 'rotate(' + (h * 30) + 'deg)';
+  if (mh) mh.style.transform = 'rotate(' + (m * 6) + 'deg)';
+  if (sh) sh.style.transform = 'rotate(' + (s * 6) + 'deg)';
+
+  var dig = $('#digitalClock');
+  if (dig) dig.textContent = pad2(now.getHours()) + ':' + pad2(now.getMinutes()) + ':' + pad2(now.getSeconds());
+
+  var dd = $('#dateDisplay');
+  if (dd) {
+    try {
+      dd.textContent = now.toLocaleDateString('id-ID', {
+        weekday:'long', day:'numeric', month:'long', year:'numeric'
+      });
+    } catch (e) {
+      dd.textContent = now.toDateString();
+    }
+  }
+}
+
+/* =========================================================
+   8. RENDER: HEADER, HOME, WALLET
+   ========================================================= */
+function renderMoney(){
+  var tb = $('#topBalance');
+  if (tb) tb.textContent = rupiah(state.wallet);
+  var wb = $('#walletBalance');
+  if (wb) wb.textContent = rupiah(state.wallet);
+  var wt = $('#walletTotal');
+  if (wt) wt.textContent = rupiah(totalWealth());
+  var sb = $('#shopBalance');
+  if (sb) sb.textContent = rupiah(state.wallet);
+  renderWallet();
+  renderHomeStats();
+}
+
+function renderHomeStats(){
+  var box = $('#homeStats');
+  if (!box) return;
+  var rank = leaderboardEntries().findIndex(function(e){ return e.isMe; }) + 1;
+  var ready = state.garden.plots.filter(function(p){
+    return p && Date.now() >= p.plantedAt + SEEDS[p.seed].growSec * 1000 * (p.watered ? 0.75 : 1);
+  }).length;
+
+  var items = [
+    { label:'Wallet', value: rupiah(state.wallet) },
+    { label:'Bank', value: rupiah(state.bank) },
+    { label:'Total Kekayaan', value: rupiah(totalWealth()) },
+    { label:'Peringkat', value: rank > 0 ? '#' + rank : '-' },
+    { label:'Siap Panen', value: ready + ' petak' },
+    { label:'Chess', value: state.chess.approved ? 'Terbuka' : 'Terkunci' }
+  ];
+  box.innerHTML = items.map(function(it){
+    return '<div class="stat"><div class="stat-label">' + esc(it.label) + '</div><div class="stat-value">' + esc(it.value) + '</div></div>';
+  }).join('');
+}
+
+function renderWallet(){
+  var list = $('#txList');
+  if (!list) return;
+  var txs = state.transactions.slice().reverse();
+  if (!txs.length) {
+    list.innerHTML = '<div class="empty">Belum ada transaksi. Mulai dari Quiz atau Garden.</div>';
+  } else {
+    list.innerHTML = txs.map(function(t){
+      var plus = t.amount >= 0;
+      return '<div class="list-item">' +
+        '<div class="list-main">' +
+          '<div class="list-title">' + esc(t.desc) + '</div>' +
+          '<div class="list-sub">' + esc(new Date(t.at).toLocaleString('id-ID')) + '</div>' +
+        '</div>' +
+        '<div class="list-amount ' + (plus ? 'amount-plus' : 'amount-minus') + '">' +
+          (plus ? '+' : '-') + rupiah(Math.abs(t.amount)) +
+        '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  var stats = $('#walletStats');
+  if (stats) {
+    var income = state.transactions.filter(function(t){ return t.amount > 0; })
+      .reduce(function(a, t){ return a + t.amount; }, 0);
+    stats.innerHTML =
+      '<div class="stat"><div class="stat-label">Saldo</div><div class="stat-value">' + rupiah(state.wallet) + '</div></div>' +
+      '<div class="stat"><div class="stat-label">Total Masuk</div><div class="stat-value">' + rupiah(income) + '</div></div>' +
+      '<div class="stat"><div class="stat-label">Transaksi</div><div class="stat-value">' + state.transactions.length + '</div></div>';
+  }
+}
+
+/* =========================================================
+   9. AKUN (REGISTER)
+   ========================================================= */
+function hashPin(pin){
+  var text = 'mnp::' + pin;
+  try {
+    if (window.crypto && window.crypto.subtle && window.crypto.subtle.digest) {
+      var data = new TextEncoder().encode(text);
+      return window.crypto.subtle.digest('SHA-256', data).then(function(buf){
+        return Array.prototype.map.call(new Uint8Array(buf), function(b){
+          return ('0' + b.toString(16)).slice(-2);
+        }).join('');
+      }).catch(function(){ return fallbackHash(text); });
+    }
+  } catch (e) {}
+  return Promise.resolve(fallbackHash(text));
+}
+function fallbackHash(text){
+  var h1 = 0x811c9dc5, h2 = 0x1000193;
+  for (var i = 0; i < text.length; i++) {
+    h1 = ((h1 ^ text.charCodeAt(i)) * 16777619) >>> 0;
+    h2 = ((h2 + text.charCodeAt(i) * (i + 7)) * 2654435761) >>> 0;
+  }
+  return 'fb' + h1.toString(16) + h2.toString(16);
+}
+
+function renderAccount(){
+  var box = $('#accountBody');
+  if (!box) return;
+
+  if (state.account && state.loggedIn) {
+    box.innerHTML =
+      '<div class="list-item" style="margin-bottom:14px">' +
+        '<div class="list-main">' +
+          '<div class="list-title">' + esc(state.account.name) + '</div>' +
+          '<div class="list-sub">Terdaftar ' + esc(new Date(state.account.joinedAt).toLocaleDateString('id-ID')) + '</div>' +
+        '</div>' +
+        '<span class="pill pill-green">Aktif</span>' +
+      '</div>' +
+      '<div class="stat-grid" style="margin-bottom:14px">' +
+        '<div class="stat"><div class="stat-label">Quiz Sesi</div><div class="stat-value">' + state.quiz.sessions + '</div></div>' +
+        '<div class="stat"><div class="stat-label">Skor Terbaik</div><div class="stat-value">' + state.quiz.best + '/10</div></div>' +
+        '<div class="stat"><div class="stat-label">Chess Menang</div><div class="stat-value">' + state.chess.wins + '</div></div>' +
+      '</div>' +
+      '<button class="btn btn-ghost" data-action="account-logout">Keluar</button>';
+    return;
+  }
+
+  if (state.account && !state.loggedIn) {
+    box.innerHTML =
+      '<p class="muted" style="margin-bottom:14px">Akun <b>' + esc(state.account.name) + '</b> sudah terdaftar di perangkat ini. Masukkan PIN untuk lanjut.</p>' +
+      '<label class="field-label" for="loginPin">PIN</label>' +
+      '<input class="input" id="loginPin" type="password" inputmode="numeric" maxlength="6" placeholder="Masukkan PIN" autocomplete="off">' +
+      '<div class="row" style="margin-top:14px">' +
+        '<button class="btn btn-primary" data-action="account-login">Masuk</button>' +
+        '<button class="btn btn-ghost" data-action="account-forget">Hapus Akun</button>' +
+      '</div>' +
+      '<div class="feedback" id="accountFeedback"></div>';
+    return;
+  }
+
+  box.innerHTML =
+    '<label class="field-label" for="regName">Nama pemain</label>' +
+    '<input class="input" id="regName" type="text" maxlength="20" placeholder="Contoh: Rani" autocomplete="off">' +
+    '<label class="field-label" for="regPin" style="margin-top:12px">PIN (4-6 angka)</label>' +
+    '<input class="input" id="regPin" type="password" inputmode="numeric" maxlength="6" placeholder="Contoh: 1234" autocomplete="off">' +
+    '<div class="row" style="margin-top:14px">' +
+      '<button class="btn btn-primary" data-action="account-register">Daftar</button>' +
+    '</div>' +
+    '<div class="feedback" id="accountFeedback"></div>' +
+    '<div class="tiny" style="margin-top:10px">PIN disimpan sebagai hash, bukan teks biasa. Data akun hanya tersimpan di perangkat ini.</div>';
+}
+
+function readValue(id){
+  var el = document.getElementById(id);
+  return el ? el.value : '';
+}
+
+function registerAccount(){
+  var name = readValue('regName').trim();
+  var pin = readValue('regPin').trim();
+  var fb = $('#accountFeedback');
+  function fail(msg){ if (fb) { fb.className = 'feedback bad'; fb.textContent = msg; } toast(msg, 'error'); }
+
+  if (name.length < 3 || name.length > 20) return fail('Nama harus 3-20 karakter.');
+  if (!/^[A-Za-z0-9 ._]+$/.test(name)) return fail('Nama hanya boleh huruf, angka, titik, underscore, dan spasi.');
+  if (!/^[0-9]{4,6}$/.test(pin)) return fail('PIN harus 4-6 angka.');
+
+  hashPin(pin).then(function(hash){
+    state.account = { name: name, pinHash: hash, joinedAt: Date.now() };
+    state.loggedIn = true;
+    persist();
+    if (fb) { fb.className = 'feedback ok'; fb.textContent = 'Akun berhasil dibuat.'; }
+    toast('Selamat datang, ' + name + '!');
+    renderAccount();
+    renderLeaderboard();
+    renderHomeStats();
+  });
+}
+
+function loginAccount(){
+  var pin = readValue('loginPin').trim();
+  var fb = $('#accountFeedback');
+  if (!state.account) return;
+  hashPin(pin).then(function(hash){
+    if (hash === state.account.pinHash) {
+      state.loggedIn = true;
+      persist();
+      if (fb) { fb.className = 'feedback ok'; fb.textContent = 'Berhasil masuk.'; }
+      renderAccount();
+      renderLeaderboard();
+      toast('Masuk sebagai ' + state.account.name);
+    } else {
+      if (fb) { fb.className = 'feedback bad'; fb.textContent = 'PIN salah.'; }
+      toast('PIN salah.', 'error');
+    }
+  });
+}
+
+/* =========================================================
+   10. QUIZ
+   ========================================================= */
+function normalizeAnswer(s){
+  return String(s == null ? '' : s).toLowerCase().replace(/[^a-z0-9]/g, '');
+}
+function answerMatches(input, question){
+  var u = normalizeAnswer(input);
+  if (!u) return false;
+  for (var i = 0; i < question.a.length; i++) {
+    if (normalizeAnswer(question.a[i]) === u) return true;
+  }
+  return false;
+}
+function quizRewardFor(question){
+  var base = LEVEL_REWARD[question.lv] || 50000;
+  var mult = state.quiz.rewardMult || 1;
+  return Math.round(base * mult);
+}
+function byLevel(level){
+  if (level === 'Campuran') return QUESTIONS.slice();
+  return QUESTIONS.filter(function(q){ return q.lv === level; });
+}
+function pickQuestions(level, count){
+  var pool = byLevel(level);
+  if (pool.length < count) pool = QUESTIONS.slice();
+  var copy = pool.slice();
+  for (var i = copy.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+  }
+  var picked = copy.slice(0, count);
+  // simpan sebagai referensi teks supaya aman saat bank soal berubah
+  return picked.map(function(q){ return { lv:q.lv, q:q.q, a:q.a.slice() }; });
+}
+
+var QUIZ_TOTAL = 10;
+
+function startQuizSession(){
+  var level = readValue('quizLevel') || 'Campuran';
+  var qs = pickQuestions(level, QUIZ_TOTAL);
+  state.quiz.session = {
+    level: level,
+    questions: qs,
+    index: 0,
+    correct: 0,
+    earned: 0,
+    finished: false
+  };
+  persist();
+  renderQuiz();
+  var input = $('#quizAnswer');
+  if (input) { input.disabled = false; input.value = ''; input.focus(); }
+  toast('Sesi dimulai. Semangat!');
+}
+
+function submitQuizAnswer(skip){
+  var session = state.quiz.session;
+  if (!session || session.finished) return;
+  var q = session.questions[session.index];
+  if (!q) return;
+
+  var input = $('#quizAnswer');
+  var raw = skip === true ? '' : (input ? input.value : '');
+  var ok = skip === true ? false : answerMatches(raw, q);
+  var reward = ok ? quizRewardFor(q) : WRONG_REWARD;
+  var feedback = $('#quizFeedback');
+
+  if (ok) {
+    session.correct += 1;
+    state.quiz.correct += 1;
+  }
+  session.earned += reward;
+  state.quiz.total += 1;
+
+  addMoney(reward, (ok ? 'Quiz benar (' : 'Quiz salah/skip (') + q.lv + ') - ' + q.q.slice(0, 40));
+
+  if (feedback) {
+    feedback.className = 'feedback ' + (ok ? 'ok' : 'bad');
+    feedback.textContent = ok
+      ? 'Benar! +' + rupiah(reward)
+      : 'Belum tepat. Jawaban: ' + q.a[0] + ' - tetap +' + rupiah(reward);
+  }
+
+  if (input) { input.value = ''; input.disabled = true; }
+
+  session.index += 1;
+  if (session.index >= session.questions.length) {
+    session.finished = true;
+    state.quiz.sessions += 1;
+    if (session.correct > state.quiz.best) state.quiz.best = session.correct;
+    persist();
+    renderQuiz();
+    toast('Sesi selesai. Total hadiah ' + rupiah(session.earned));
+    return;
+  }
+  persist();
+  renderQuiz();
+  setTimeout(function(){
+    var inp = $('#quizAnswer');
+    if (inp && state.quiz.session && !state.quiz.session.finished) {
+      inp.disabled = false;
+      inp.focus();
+    }
+  }, 800);
+}
+
+function renderQuiz(){
+  var session = state.quiz.session;
+  var qBox = $('#quizQuestion');
+  var meta = $('#quizMeta');
+  var bar = $('#quizBar');
+  var input = $('#quizAnswer');
+  var submit = $('#quizSubmit');
+  var skipBtn = $('#quizSkip');
+  var fb = $('#quizFeedback');
+
+  if (!session) {
+    if (qBox) qBox.textContent = 'Tekan "Mulai Sesi" untuk memulai.';
+    if (meta) meta.innerHTML = '<span class="pill pill-green">Siap</span>';
+    if (bar) bar.style.width = '0%';
+    if (input) input.disabled = true;
+    if (submit) submit.disabled = true;
+    if (skipBtn) skipBtn.disabled = true;
+    if (fb) { fb.className = 'feedback'; fb.textContent = ''; }
+  } else if (session.finished) {
+    if (qBox) qBox.textContent = 'Sesi selesai. Kamu menjawab ' + session.correct + ' dari ' + session.questions.length + ' soal.';
+    if (meta) meta.innerHTML = '<span class="pill pill-green">Selesai</span>';
+    if (bar) bar.style.width = '100%';
+    if (input) input.disabled = true;
+    if (submit) submit.disabled = true;
+    if (skipBtn) skipBtn.disabled = true;
+  } else {
+    var q = session.questions[session.index];
+    if (qBox) qBox.textContent = q.q;
+    if (meta) {
+      meta.innerHTML =
+        '<span class="pill pill-wood">Soal ' + (session.index + 1) + ' / ' + session.questions.length + '</span>' +
+        '<span class="pill pill-green">' + esc(q.lv) + ' - ' + rupiah(quizRewardFor(q)) + '</span>';
+    }
+    if (bar) bar.style.width = Math.round(((session.index) / session.questions.length) * 100) + '%';
+    if (input) input.disabled = false;
+    if (submit) submit.disabled = false;
+    if (skipBtn) skipBtn.disabled = false;
+  }
+
+  var stats = $('#quizStats');
+  if (stats) {
+    stats.innerHTML =
+      '<div class="stat"><div class="stat-label">Skor Sesi</div><div class="stat-value">' +
+        (session ? session.correct : 0) + ' / ' + QUIZ_TOTAL + '</div></div>' +
+      '<div class="stat"><div class="stat-label">Hadiah Sesi</div><div class="stat-value">' +
+        rupiah(session ? session.earned : 0) + '</div></div>' +
+      '<div class="stat"><div class="stat-label">Sesi Selesai</div><div class="stat-value">' + state.quiz.sessions + '</div></div>' +
+      '<div class="stat"><div class="stat-label">Rekor Benar</div><div class="stat-value">' + state.quiz.best + ' / ' + QUIZ_TOTAL + '</div></div>';
+  }
+}
+
+/* =========================================================
+   11. ROOM QUIZ BARENG (lokal)
+   ========================================================= */
+var ROOM_BOTS = ['Rani','Bagas','Sinta','Dimas','Ayu','Pulanto'];
+
+function roomCodeGen(){
+  var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+  var out = '';
+  for (var i = 0; i < 4; i++) out += chars.charAt(Math.floor(Math.random() * chars.length));
+  return out;
+}
+
+function roomCreate(){
+  var code = roomCodeGen();
+  state.room = {
+    code: code,
+    host: state.account && state.loggedIn ? state.account.name : 'Kamu',
+    players: [
+      { name: state.account && state.loggedIn ? state.account.name : 'Kamu', me: true },
+      { name: ROOM_BOTS[Math.floor(Math.random() * ROOM_BOTS.length)], me: false }
+    ],
+    round: null
+  };
+  $('#roomCodeInput').value = code;
+  persist();
+  renderRoom();
+  toast('Room ' + code + ' dibuat. Bagikan kodenya ke teman.');
+}
+
+function roomJoin(){
+  var code = readValue('roomCodeInput').trim().toUpperCase();
+  if (!/^[A-Z]{4}$/.test(code)) return toast('Kode room harus 4 huruf.', 'error');
+  if (state.room && state.room.code === code) return toast('Kamu sudah berada di room ini.');
+  state.room = {
+    code: code,
+    host: ROOM_BOTS[Math.floor(Math.random() * ROOM_BOTS.length)],
+    players: [
+      { name: state.account && state.loggedIn ? state.account.name : 'Kamu', me: true },
+      { name: ROOM_BOTS[Math.floor(Math.random() * ROOM_BOTS.length)], me: false }
+    ],
+    round: null
+  };
+  persist();
+  renderRoom();
+  toast('Gabung room ' + code + '.');
+}
+
+function roomStartRound(){
+  if (!state.room) return toast('Buat atau gabung room dulu.', 'error');
+  if (state.room.round && !state.room.round.finished) return toast('Ronde masih berjalan.');
+  var q = QUESTIONS[Math.floor(Math.random() * QUESTIONS.length)];
+  var bots = state.room.players.filter(function(p){ return !p.me; }).map(function(p){
+    var correct = Math.random() < 0.55;
+    return {
+      name: p.name,
+      correct: correct,
+      points: correct ? (LEVEL_POINT[q.lv] || 10) : 0
+    };
+  });
+  state.room.round = {
+    q: { lv:q.lv, q:q.q, a:q.a.slice() },
+    startedAt: Date.now(),
+    endsAt: Date.now() + 45000,
+    answered: false,
+    myCorrect: false,
+    myPoints: 0,
+    bots: bots,
+    finished: false
+  };
+  persist();
+  renderRoom();
+}
+
+function roomSubmit(skip){
+  var room = state.room;
+  if (!room || !room.round || room.round.finished) return;
+  var r = room.round;
+  var input = $('#roomAnswer');
+  var raw = skip === true ? '' : (input ? input.value : '');
+  var ok = skip === true ? false : answerMatches(raw, r.q);
+
+  r.answered = true;
+  r.myCorrect = ok;
+  r.myPoints = ok ? (LEVEL_POINT[r.q.lv] || 10) : 0;
+  var prize = ok ? quizRewardFor(r.q) : WRONG_REWARD;
+  addMoney(prize, 'Room ' + room.code + ' - ' + (ok ? 'benar' : 'salah/lewat'));
+
+  // selesaikan bot seketika (simulasi teman menjawab)
+  r.bots.forEach(function(b){
+    b.points = b.correct ? (LEVEL_POINT[r.q.lv] || 10) : 0;
+  });
+  r.finished = true;
+  r.prize = prize;
+  persist();
+  renderRoom();
+  toast(ok ? 'Benar! +' + rupiah(prize) : 'Belum tepat. Tetap +' + rupiah(prize));
+}
+
+function renderRoom(){
+  var panel = $('#roomPanel');
+  if (!panel) return;
+  var room = state.room;
+  if (!room) {
+    panel.innerHTML = '<div class="empty">Belum ada room. Buat room baru atau gabung dengan kode teman.</div>';
+    return;
+  }
+  var r = room.round;
+  var html = '';
+  html += '<div class="list-item" style="margin-bottom:12px">' +
+    '<div class="list-main"><div class="list-title">Room ' + esc(room.code) + '</div>' +
+    '<div class="list-sub">Host: ' + esc(room.host) + ' - ' + room.players.length + ' pemain</div></div>' +
+    '<span class="pill pill-green">Aktif</span></div>';
+
+  html += '<div class="row" style="margin-bottom:12px">' +
+    room.players.map(function(p){
+      return '<span class="pill ' + (p.me ? 'pill-green' : 'pill-wood') + '">' + esc(p.name) + '</span>';
+    }).join('') + '</div>';
+
+  if (!r) {
+    html += '<button class="btn btn-primary" data-action="room-start">Mulai Ronde</button>';
+  } else if (!r.finished) {
+    html += '<div class="question-box"><div class="question-meta"><span class="pill pill-green">' + esc(r.q.lv) + '</span>' +
+      '<span class="pill pill-wood">Waktu 45 detik</span></div>' +
+      '<div class="question-text">' + esc(r.q.q) + '</div></div>' +
+      '<input class="input" id="roomAnswer" type="text" placeholder="Jawabanmu..." autocomplete="off">' +
+      '<div class="row" style="margin-top:12px">' +
+      '<button class="btn btn-primary" data-action="room-submit">Kirim Jawaban</button>' +
+      '<button class="btn btn-ghost" data-action="room-skip">Lewati</button>' +
+      '</div>';
+  } else {
+    var rows = '<div class="list-item"><div class="list-main"><div class="list-title">Kamu</div>' +
+      '<div class="list-sub">' + (r.myCorrect ? 'Benar' : 'Salah / dilewati') + '</div></div>' +
+      '<div class="list-amount">' + r.myPoints + ' poin</div></div>';
+    r.bots.forEach(function(b){
+      rows += '<div class="list-item"><div class="list-main"><div class="list-title">' + esc(b.name) + '</div>' +
+        '<div class="list-sub">' + (b.correct ? 'Benar' : 'Salah / dilewati') + '</div></div>' +
+        '<div class="list-amount">' + b.points + ' poin</div></div>';
+    });
+    html += '<div class="list" style="margin-bottom:12px">' + rows + '</div>' +
+      '<div class="row"><span class="pill pill-green">Hadiah: ' + rupiah(r.prize || 0) + '</span>' +
+      '<span class="pill pill-wood">Jawaban: ' + esc(r.q.a[0]) + '</span></div>' +
+      '<div class="row" style="margin-top:12px">' +
+      '<button class="btn btn-primary" data-action="room-start">Ronde Baru</button>' +
+      '<button class="btn btn-ghost" data-action="room-leave">Keluar Room</button></div>';
+  }
+  panel.innerHTML = html;
+}
+
+/* =========================================================
+   12. GARDEN
+   ========================================================= */
+function gardenSeedOptions(){
+  var sel = $('#plantSeed');
+  if (!sel) return;
+  var current = sel.value;
+  var opts = Object.keys(state.garden.seeds).filter(function(k){
+    return (state.garden.seeds[k] || 0) > 0 && SEEDS[k];
+  });
+  if (!opts.length) {
+    sel.innerHTML = '<option value="">(stok bibit kosong - beli di Shop)</option>';
+    return;
+  }
+  sel.innerHTML = opts.map(function(k){
+    var s = SEEDS[k];
+    return '<option value="' + esc(k) + '">' + esc(s.name) + ' x' + state.garden.seeds[k] +
+      ' - panen ' + rupiah(s.yield) + '</option>';
+  }).join('');
+  if (opts.indexOf(current) !== -1) sel.value = current;
+}
+
+function plotReadyAt(p){
+  if (!p) return 0;
+  var seed = SEEDS[p.seed];
+  if (!seed) return 0;
+  return p.plantedAt + seed.growSec * 1000 * (p.watered ? 0.75 : 1);
+}
+
+function renderGarden(){
+  var grid = $('#gardenPlots');
+  if (!grid) return;
+
+  var readyCount = 0, growing = 0;
+  grid.innerHTML = state.garden.plots.map(function(p, i){
+    if (!p) {
+      return '<div class="plot empty-plot">Petak kosong<br><span class="tiny">Pilih bibit lalu tanam</span></div>';
+    }
+    var seed = SEEDS[p.seed];
+    if (!seed) return '<div class="plot empty-plot">Petak kosong</div>';
+    var readyAt = plotReadyAt(p);
+    var isReady = Date.now() >= readyAt;
+    if (isReady) readyCount++; else growing++;
+    return '<div class="plot">' +
+      '<div>' +
+        '<div class="plot-name">' + esc(seed.name) + '</div>' +
+        '<div class="plot-timer" data-timer="1" data-start="' + p.plantedAt + '" data-grow="' + (seed.growSec * (p.watered ? 0.75 : 1)) + '">' +
+          (isReady ? 'Siap dipanen' : 'Tumbuh...') +
+        '</div>' +
+      '</div>' +
+      '<div class="plot-plant">' + esc(seed.name.charAt(0)) + '</div>' +
+      '<div class="row" style="gap:6px">' +
+        (isReady
+          ? '<button class="btn btn-primary btn-xs btn-block" data-action="garden-harvest" data-plot="' + i + '">Panen</button>'
+          : '<button class="btn btn-ghost btn-xs" data-action="garden-water" data-plot="' + i + '"' + (p.watered ? ' disabled' : '') + '>Siram</button>' +
+            '<button class="btn btn-wood btn-xs" data-action="garden-boost" data-plot="' + i + '"' + (state.garden.fert > 0 ? '' : ' disabled') + '>Pupuk</button>') +
+      '</div>' +
+    '</div>';
+  }).join('');
+
+  var stats = $('#gardenStats');
+  if (stats) {
+    stats.innerHTML =
+      '<div class="stat"><div class="stat-label">Petak</div><div class="stat-value">' + state.garden.plots.length + '</div></div>' +
+      '<div class="stat"><div class="stat-label">Siap Panen</div><div class="stat-value">' + readyCount + '</div></div>' +
+      '<div class="stat"><div class="stat-label">Sedang Tumbuh</div><div class="stat-value">' + growing + '</div></div>' +
+      '<div class="stat"><div class="stat-label">Pupuk</div><div class="stat-value">' + state.garden.fert + '</div></div>';
+  }
+  gardenSeedOptions();
+}
+
+function plantSeed(){
+  var id = readValue('plantSeed');
+  if (!id || !SEEDS[id]) return toast('Pilih bibit dulu. Beli di Shop bila stok kosong.', 'error');
+  if ((state.garden.seeds[id] || 0) <= 0) return toast('Stok bibit habis.', 'error');
+  var idxFree = -1;
+  for (var i = 0; i < state.garden.plots.length; i++) {
+    if (!state.garden.plots[i]) { idxFree = i; break; }
+  }
+  if (idxFree === -1) return toast('Semua petak terisi. Panen dulu.', 'error');
+
+  state.garden.seeds[id] -= 1;
+  state.garden.plots[idxFree] = { seed: id, plantedAt: Date.now(), watered: false };
+  persist();
+  renderGarden();
+  toast(SEEDS[id].name + ' ditanam di petak ' + (idxFree + 1) + '.');
+}
+
+function harvestPlot(i){
+  var p = state.garden.plots[i];
+  if (!p) return;
+  var seed = SEEDS[p.seed];
+  if (!seed) { state.garden.plots[i] = null; persist(); return renderGarden(); }
+  if (Date.now() < plotReadyAt(p)) return toast('Belum siap dipanen.', 'error');
+  state.garden.plots[i] = null;
+  addMoney(seed.yield, 'Panen ' + seed.name);
+  renderGarden();
+  toast('Panen ' + seed.name + ' +' + rupiah(seed.yield));
+}
+
+function waterPlot(i){
+  var p = state.garden.plots[i];
+  if (!p || p.watered) return;
+  p.watered = true;
+  persist();
+  renderGarden();
+  toast('Disiram. Waktu tumbuh berkurang 25%.');
+}
+
+function boostPlot(i){
+  var p = state.garden.plots[i];
+  if (!p) return;
+  if (state.garden.fert <= 0) return toast('Pupuk habis. Beli di Shop.', 'error');
+  state.garden.fert -= 1;
+  var seed = SEEDS[p.seed];
+  p.plantedAt = Date.now() - seed.growSec * 1000 * (p.watered ? 0.75 : 1);
+  persist();
+  renderGarden();
+  toast('Pupuk dipakai. Tanaman siap dipanen.');
+}
+
+/* jam berjalan (tanpa render ulang penuh) */
+function tickTimers(){
+  $$('[data-timer]').forEach(function(el){
+    var start = Number(el.getAttribute('data-start'));
+    var grow = Number(el.getAttribute('data-grow'));
+    if (!isFinite(start) || !isFinite(grow)) return;
+    var left = start + grow * 1000 - Date.now();
+    if (left > 0) {
+      el.textContent = 'Tumbuh ' + duration(left);
+      el.classList.remove('plot-ready');
+    } else {
+      el.textContent = 'Siap dipanen';
+      el.classList.add('plot-ready');
+    }
+  });
+  if (currentView === 'business') {
+    $$('[data-biz-timer]').forEach(function(el){
+      var id = el.getAttribute('data-biz-timer');
+      var biz = state.businesses.filter(function(b){ return b.id === id; })[0];
+      if (!biz) return;
+      el.textContent = 'Komisi tertunda ' + rupiah(bizPending(biz));
+    });
+  }
+}
+
+/* =========================================================
+   13. SHOP
+   ========================================================= */
+function renderShop(){
+  var list = $('#shopList');
+  if (!list) return;
+  var html = '';
+
+  Object.keys(SEEDS).forEach(function(k){
+    var s = SEEDS[k];
+    html += '<div class="list-item">' +
+      '<div class="list-main">' +
+        '<div class="list-title">' + esc(s.name) + '</div>' +
+        '<div class="list-sub">Tumbuh ' + duration(s.growSec * 1000) + ' - panen ' + rupiah(s.yield) + '</div>' +
+      '</div>' +
+      '<div style="text-align:right">' +
+        '<div class="list-amount">' + rupiah(s.cost) + '</div>' +
+        '<div class="tiny">stok: ' + (state.garden.seeds[k] || 0) + '</div>' +
+      '</div>' +
+      '<button class="btn btn-primary btn-xs" data-action="shop-buy-seed" data-seed="' + esc(k) + '">Beli</button>' +
+    '</div>';
+  });
+
+  html += '<div class="list-item">' +
+    '<div class="list-main">' +
+      '<div class="list-title">Pupuk Cepat</div>' +
+      '<div class="list-sub">Instan menyelesaikan pertumbuhan satu tanaman</div>' +
+    '</div>' +
+    '<div style="text-align:right"><div class="list-amount">' + rupiah(7500) + '</div>' +
+    '<div class="tiny">stok: ' + state.garden.fert + '</div></div>' +
+    '<button class="btn btn-wood btn-xs" data-action="shop-buy-fert">Beli</button>' +
+  '</div>';
+
+  var nextPlotCost = plotUpgradeCost();
+  html += '<div class="list-item">' +
+    '<div class="list-main">' +
+      '<div class="list-title">Perluas Kebun</div>' +
+      '<div class="list-sub">Tambah 1 petak tanam (maksimal 10 petak)</div>' +
+    '</div>' +
+    '<div class="list-amount">' + (nextPlotCost === null ? 'Maksimal' : rupiah(nextPlotCost)) + '</div>' +
+    '<button class="btn btn-ghost btn-xs" data-action="shop-buy-plot"' + (nextPlotCost === null ? ' disabled' : '') + '>Beli</button>' +
+  '</div>';
+
+  list.innerHTML = html;
+
+  var sb = $('#shopBalance');
+  if (sb) sb.textContent = rupiah(state.wallet);
+  var sp = $('#shopPlots');
+  if (sp) sp.textContent = String(state.garden.plots.length);
+}
+
+function plotUpgradeCost(){
+  var n = state.garden.plots.length;
+  if (n >= 10) return null;
+  return 50000 * Math.pow(2, n - 6);
+}
+
+function buySeed(id){
+  var s = SEEDS[id];
+  if (!s) return;
+  if (state.wallet < s.cost) return toast('Saldo tidak cukup.', 'error');
+  addMoney(-s.cost, 'Beli bibit ' + s.name);
+  state.garden.seeds[id] = (state.garden.seeds[id] || 0) + 1;
+  persist();
+  renderShop();
+  renderGarden();
+  toast('Bibit ' + s.name + ' dibeli.');
+}
+
+function buyFert(){
+  if (state.wallet < 7500) return toast('Saldo tidak cukup.', 'error');
+  addMoney(-7500, 'Beli Pupuk Cepat');
+  state.garden.fert += 1;
+  persist();
+  renderShop();
+  renderGarden();
+  toast('Pupuk ditambahkan.');
+}
+
+function buyPlot(){
+  var cost = plotUpgradeCost();
+  if (cost === null) return toast('Petak sudah maksimal.', 'error');
+  if (state.wallet < cost) return toast('Saldo tidak cukup.', 'error');
+  addMoney(-cost, 'Perluas kebun (+1 petak)');
+  state.garden.plots.push(null);
+  persist();
+  renderShop();
+  renderGarden();
+  toast('Kebun diperluas. Petak sekarang ' + state.garden.plots.length + '.');
+}
+
+/* =========================================================
+   14. BISNIS & ASET
+   ========================================================= */
+function bizPending(biz){
+  var def = BIZ_TYPES[biz.type];
+  if (!def) return 0;
+  var elapsed = Date.now() - (biz.lastCollect || biz.startedAt || Date.now());
+  if (elapsed <= 0) return 0;
+  return Math.floor(def.daily * (elapsed / DAY));
+}
+
+function renderBusiness(){
+  var sel = $('#businessType');
+  if (sel) {
+    var cur = sel.value;
+    sel.innerHTML = Object.keys(BIZ_TYPES).map(function(k){
+      var b = BIZ_TYPES[k];
+      return '<option value="' + esc(k) + '">' + esc(b.name) + ' - modal ' + rupiah(b.invest) + ' - ' + rupiah(b.daily) + '/hari</option>';
+    }).join('');
+    if (cur && BIZ_TYPES[cur]) sel.value = cur;
+  }
+
+  var list = $('#bizList');
+  if (!list) return;
+  if (!state.businesses.length) {
+    list.innerHTML = '<div class="empty">Belum punya bisnis. Pilih bidang usaha lalu tekan "Mulai Bisnis".</div>';
+    return;
+  }
+  list.innerHTML = state.businesses.map(function(b){
+    var def = BIZ_TYPES[b.type] || { name:'Usaha', invest:0, daily:0 };
+    return '<div class="list-item">' +
+      '<div class="list-main">' +
+        '<div class="list-title">' + esc(def.name) + ' - ' + esc(b.name) + '</div>' +
+        '<div class="list-sub" data-biz-timer="' + esc(b.id) + '">Komisi tertunda ' + rupiah(bizPending(b)) + '</div>' +
+      '</div>' +
+      '<button class="btn btn-primary btn-xs" data-action="biz-collect" data-id="' + esc(b.id) + '">Klaim</button>' +
+    '</div>';
+  }).join('');
+}
+
+function startBusiness(){
+  var type = readValue('businessType');
+  var def = BIZ_TYPES[type];
+  if (!def) return toast('Pilih bidang usaha.', 'error');
+  if (state.wallet < def.invest) return toast('Modal tidak cukup. Butuh ' + rupiah(def.invest) + '.', 'error');
+  addMoney(-def.invest, 'Modal ' + def.name);
+  var name = def.name + ' #' + (state.businesses.filter(function(b){ return b.type === type; }).length + 1);
+  state.businesses.push({ id: uid(), type: type, name: name, startedAt: Date.now(), lastCollect: Date.now() });
+  persist();
+  renderBusiness();
+  toast(def.name + ' dibuka. Komisi harian ' + rupiah(def.daily) + '.');
+}
+
+function collectBusiness(id){
+  var biz = state.businesses.filter(function(b){ return b.id === id; })[0];
+  if (!biz) return;
+  var amount = bizPending(biz);
+  if (amount <= 0) return toast('Belum ada komisi yang terkumpul.', 'error');
+  biz.lastCollect = Date.now();
+  addMoney(amount, 'Komisi ' + biz.name);
+  renderBusiness();
+  toast('Komisi diklaim ' + rupiah(amount) + '.');
+}
+
+function renderAssetPrices(){
+  var list = $('#assetPriceList');
+  if (!list) return;
+  var cat = readValue('assetCategory') || 'rumah';
+  var items = ASSET_CATALOG[cat] || [];
+  list.innerHTML = items.map(function(it, i){
+    return '<div class="list-item">' +
+      '<div class="list-main">' +
+        '<div class="list-title">' + esc(it.name) + '</div>' +
+        '<div class="list-sub">Harga acuan pasar</div>' +
+      '</div>' +
+      '<div class="list-amount">' + rupiah(it.price) + '</div>' +
+      '<button class="btn btn-primary btn-xs" data-action="asset-buy" data-cat="' + esc(cat) + '" data-idx="' + i + '">Beli</button>' +
+    '</div>';
+  }).join('');
+}
+
+function renderAssets(){
+  var list = $('#assetList');
+  if (!list) return;
+  if (!state.assets.length) {
+    list.innerHTML = '<div class="empty">Belum punya aset.</div>';
+    return;
+  }
+  list.innerHTML = state.assets.map(function(a){
+    return '<div class="list-item">' +
+      '<div class="list-main">' +
+        '<div class="list-title">' + esc(a.name) + '</div>' +
+        '<div class="list-sub">Nilai ' + rupiah(a.price) + '</div>' +
+      '</div>' +
+      '<button class="btn btn-ghost btn-xs" data-action="asset-sell" data-id="' + esc(a.id) + '">Jual Cepat 70%</button>' +
+    '</div>';
+  }).join('');
+}
+
+function buyAsset(cat, idx){
+  var items = ASSET_CATALOG[cat] || [];
+  var it = items[Number(idx)];
+  if (!it) return;
+  if (state.wallet < it.price) return toast('Saldo tidak cukup. Butuh ' + rupiah(it.price) + '.', 'error');
+  addMoney(-it.price, 'Beli aset ' + it.name);
+  state.assets.push({ id: uid(), name: it.name, price: it.price, category: cat, boughtAt: Date.now() });
+  persist();
+  renderAssets();
+  renderHomeStats();
+  toast(it.name + ' dibeli.');
+}
+
+function sellAsset(id){
+  var idx = state.assets.findIndex(function(a){ return a.id === id; });
+  if (idx === -1) return;
+  var a = state.assets[idx];
+  var price = Math.round(a.price * 0.7);
+  state.assets.splice(idx, 1);
+  addMoney(price, 'Jual cepat ' + a.name);
+  renderAssets();
+  renderOffers();
+  toast(a.name + ' terjual ' + rupiah(price) + '.');
+}
+
+function renderOffers(){
+  var list = $('#offerList');
+  if (!list) return;
+  if (!state.offers.length) {
+    list.innerHTML = '<div class="empty">Tidak ada tawaran. Tekan "Minta Penawaran" untuk melihat penawaran teman.</div>';
+    return;
+  }
+  list.innerHTML = state.offers.map(function(o){
+    return '<div class="list-item">' +
+      '<div class="list-main">' +
+        '<div class="list-title">' + esc(o.name) + '</div>' +
+        '<div class="list-sub">Penawaran dari ' + esc(o.from) + ' (' + Math.round(o.ratio * 100) + '% nilai investasi)</div>' +
+      '</div>' +
+      '<div class="list-amount">' + rupiah(o.price) + '</div>' +
+      '<button class="btn btn-primary btn-xs" data-action="offer-accept" data-id="' + esc(o.id) + '">Terima</button>' +
+      '<button class="btn btn-ghost btn-xs" data-action="offer-decline" data-id="' + esc(o.id) + '">Tolak</button>' +
+    '</div>';
+  }).join('');
+}
+
+function refreshOffers(){
+  var offers = [];
+  state.businesses.forEach(function(b){
+    var def = BIZ_TYPES[b.type];
+    if (!def) return;
+    var ratio = 0.5 + Math.random() * 0.4;
+    offers.push({
+      id: uid(),
+      kind: 'business',
+      refId: b.id,
+      name: def.name + ' - ' + b.name,
+      from: ROOM_BOTS[Math.floor(Math.random() * ROOM_BOTS.length)],
+      ratio: ratio,
+      price: Math.round(def.invest * ratio)
+    });
+  });
+  state.assets.forEach(function(a){
+    var ratio = 0.5 + Math.random() * 0.4;
+    offers.push({
+      id: uid(),
+      kind: 'asset',
+      refId: a.id,
+      name: a.name,
+      from: ROOM_BOTS[Math.floor(Math.random() * ROOM_BOTS.length)],
+      ratio: ratio,
+      price: Math.round(a.price * ratio)
+    });
+  });
+  state.offers = offers;
+  persist();
+  renderOffers();
+  if (!offers.length) toast('Belum ada bisnis atau aset untuk ditawarkan.', 'error');
+  else toast(offers.length + ' penawaran masuk.');
+}
+
+function acceptOffer(id){
+  var i = state.offers.findIndex(function(o){ return o.id === id; });
+  if (i === -1) return;
+  var o = state.offers[i];
+  if (o.kind === 'business') {
+    var bi = state.businesses.findIndex(function(b){ return b.id === o.refId; });
+    if (bi === -1) { state.offers.splice(i, 1); persist(); return renderOffers(); }
+    state.businesses.splice(bi, 1);
+  } else {
+    var ai = state.assets.findIndex(function(a){ return a.id === o.refId; });
+    if (ai === -1) { state.offers.splice(i, 1); persist(); return renderOffers(); }
+    state.assets.splice(ai, 1);
+  }
+  state.offers.splice(i, 1);
+  addMoney(o.price, 'Terima tawaran ' + o.name);
+  persist();
+  renderBusiness();
+  renderAssets();
+  renderOffers();
+  toast('Tawaran diterima. +' + rupiah(o.price));
+}
+
+function declineOffer(id){
+  state.offers = state.offers.filter(function(o){ return o.id !== id; });
+  persist();
+  renderOffers();
+}
+
+/* =========================================================
+   15. BANK
+   ========================================================= */
+function accrueBank(silent){
+  var now = Date.now();
+  var last = Number(state.bankLast) || now;
+  var elapsed = now - last;
+  if (elapsed <= 0 || state.bank <= 0) {
+    state.bankLast = now;
+    return 0;
+  }
+  var interest = state.bank * (state.bankRate / 100) * (elapsed / DAY);
+  if (interest > 0) {
+    state.bank += interest;
+    if (!silent) pushTransaction('Bunga bank', Math.round(interest));
+  }
+  state.bankLast = now;
+  return interest;
+}
+
+function bankDeposit(){
+  var amount = Math.floor(Number(readValue('bankAmount')) || 0);
+  if (amount <= 0) return toast('Masukkan nominal yang valid.', 'error');
+  if (amount > state.wallet) return toast('Saldo wallet tidak cukup.', 'error');
+  accrueBank(true);
+  state.wallet -= amount;
+  state.bank += amount;
+  pushTransaction('Setor ke bank', -amount);
+  persist();
+  renderMoney();
+  renderBank();
+  toast('Setor ' + rupiah(amount) + ' berhasil.');
+}
+
+function bankWithdraw(){
+  var amount = Math.floor(Number(readValue('bankAmount')) || 0);
+  if (amount <= 0) return toast('Masukkan nominal yang valid.', 'error');
+  accrueBank(true);
+  if (amount > state.bank) return toast('Saldo bank tidak cukup.', 'error');
+  state.bank -= amount;
+  state.wallet += amount;
+  pushTransaction('Tarik dari bank', amount);
+  persist();
+  renderMoney();
+  renderBank();
+  toast('Tarik ' + rupiah(amount) + ' berhasil.');
+}
+
+function bankCollect(){
+  var interest = accrueBank(false);
+  persist();
+  renderMoney();
+  renderBank();
+  toast(interest > 0.5 ? 'Bunga diklaim ' + rupiah(interest) : 'Belum ada bunga yang cukup untuk diklaim.', interest > 0.5 ? undefined : 'error');
+}
+
+function renderBank(){
+  var stats = $('#bankStats');
+  if (!stats) return;
+  var now = Date.now();
+  var elapsed = now - (Number(state.bankLast) || now);
+  var pending = state.bank > 0 ? state.bank * (state.bankRate / 100) * (elapsed / DAY) : 0;
+  stats.innerHTML =
+    '<div class="stat"><div class="stat-label">Saldo Bank</div><div class="stat-value">' + rupiah(state.bank) + '</div></div>' +
+    '<div class="stat"><div class="stat-label">Bunga / Hari</div><div class="stat-value">' + state.bankRate + '%</div></div>' +
+    '<div class="stat"><div class="stat-label">Bunga Berjalan</div><div class="stat-value">' + rupiah(pending) + '</div></div>' +
+    '<div class="stat"><div class="stat-label">Saldo Wallet</div><div class="stat-value">' + rupiah(state.wallet) + '</div></div>';
+}
+
+/* =========================================================
+   16. LEADERBOARD
+   ========================================================= */
+function leaderboardEntries(){
+  var days = clamp((Date.now() - (state.createdAt || Date.now())) / DAY, 0, 60);
+  var entries = [];
+  var myName = (state.account && state.loggedIn) ? state.account.name : 'Kamu (Tamu)';
+  entries.push({ name: myName, wealth: totalWealth(), isMe: true });
+
+  NPCS.forEach(function(n, i){
+    var noise = ((Math.sin((i + 1) * 12.9898) * 43758.5453) % 1 + 1) % 1;
+    var wealth = n.base + n.rate * days * (0.9 + noise * 0.25);
+    entries.push({ name: n.name, wealth: Math.round(wealth), isMe: false });
+  });
+
+  entries.sort(function(a, b){ return b.wealth - a.wealth; });
+  return entries;
+}
+
+function renderLeaderboard(){
+  var list = $('#leaderboardList');
+  if (!list) return;
+  var entries = leaderboardEntries();
+  list.innerHTML = entries.map(function(e, i){
+    var rankClass = i === 0 ? 'r1' : i === 1 ? 'r2' : i === 2 ? 'r3' : '';
+    return '<div class="lb-row' + (e.isMe ? ' me' : '') + '">' +
+      '<div class="lb-rank ' + rankClass + '">' + (i + 1) + '</div>' +
+      '<div class="list-main">' +
+        '<div class="list-title">' + esc(e.name) + (e.isMe ? ' <span class="pill pill-green">Kamu</span>' : '') + '</div>' +
+        '<div class="list-sub">Total kekayaan</div>' +
+      '</div>' +
+      '<div class="list-amount">' + rupiah(e.wealth) + '</div>' +
+    '</div>';
+  }).join('');
+}
+
+/* =========================================================
+   17. CHESS ENGINE
+   ========================================================= */
+var Chess = (function(){
+  var W = 'w', B = 'b';
+  var KNIGHT = [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]];
+  var DIAG   = [[-1,-1],[-1,1],[1,-1],[1,1]];
+  var ORTH   = [[-1,0],[1,0],[0,-1],[0,1]];
+  var ALL8   = DIAG.concat(ORTH);
+  var VAL = { P:100, N:320, B:330, R:500, Q:900, K:0 };
+
+  var START = [
+    'bR','bN','bB','bQ','bK','bB','bN','bR',
+    'bP','bP','bP','bP','bP','bP','bP','bP',
+    null,null,null,null,null,null,null,null,
+    null,null,null,null,null,null,null,null,
+    null,null,null,null,null,null,null,null,
+    null,null,null,null,null,null,null,null,
+    'wP','wP','wP','wP','wP','wP','wP','wP',
+    'wR','wN','wB','wQ','wK','wB','wN','wR'
+  ];
+
+  function idx(r, c){ return r * 8 + c; }
+  function inside(r, c){ return r >= 0 && r < 8 && c >= 0 && c < 8; }
+
+  function newState(){
+    return {
+      board: START.slice(),
+      turn: W,
+      castling: { wK:true, wQ:true, bK:true, bQ:true },
+      ep: null,
+      over: false,
+      result: null
+    };
+  }
+
+  function isAttacked(b, r, c, by){
+    // pawn
+    var pr = by === W ? r + 1 : r - 1;
+    if (inside(pr, c - 1) && b[idx(pr, c - 1)] === by + 'P') return true;
+    if (inside(pr, c + 1) && b[idx(pr, c + 1)] === by + 'P') return true;
+    // knight
+    for (var i = 0; i < KNIGHT.length; i++) {
+      var nr = r + KNIGHT[i][0], nc = c + KNIGHT[i][1];
+      if (inside(nr, nc) && b[idx(nr, nc)] === by + 'N') return true;
+    }
+    // king
+    for (var j = 0; j < ALL8.length; j++) {
+      var kr = r + ALL8[j][0], kc = c + ALL8[j][1];
+      if (inside(kr, kc) && b[idx(kr, kc)] === by + 'K') return true;
+    }
+    // sliding: bishop/queen on diagonals
+    for (var d = 0; d < DIAG.length; d++) {
+      var rr = r + DIAG[d][0], cc = c + DIAG[d][1];
+      while (inside(rr, cc)) {
+        var p = b[idx(rr, cc)];
+        if (p) {
+          if (p.charAt(0) === by && (p.charAt(1) === 'B' || p.charAt(1) === 'Q')) return true;
+          break;
+        }
+        rr += DIAG[d][0]; cc += DIAG[d][1];
+      }
+    }
+    // sliding: rook/queen on ranks/files
+    for (var o = 0; o < ORTH.length; o++) {
+      var r2 = r + ORTH[o][0], c2 = c + ORTH[o][1];
+      while (inside(r2, c2)) {
+        var q = b[idx(r2, c2)];
+        if (q) {
+          if (q.charAt(0) === by && (q.charAt(1) === 'R' || q.charAt(1) === 'Q')) return true;
+          break;
+        }
+        r2 += ORTH[o][0]; c2 += ORTH[o][1];
+      }
+    }
+    return false;
+  }
+
+  function pseudoMoves(b, st, color){
+    var moves = [];
+    for (var i = 0; i < 64; i++) {
+      var p = b[i];
+      if (!p || p.charAt(0) !== color) continue;
+      var t = p.charAt(1);
+      var r = i >> 3, c = i & 7;
+
+      if (t === 'P') {
+        var dir = color === W ? -1 : 1;
+        var startRow = color === W ? 6 : 1;
+        var promoRow = color === W ? 0 : 7;
+        var r1 = r + dir;
+        if (r1 >= 0 && r1 < 8) {
+          var f1 = idx(r1, c);
+          if (!b[f1]) {
+            moves.push({ from:i, to:f1, piece:p, promo: r1 === promoRow });
+            if (r === startRow) {
+              var r2 = r + 2 * dir;
+              if (r2 >= 0 && r2 < 8) {
+                var f2 = idx(r2, c);
+                if (!b[f2]) moves.push({ from:i, to:f2, piece:p, double:true });
+              }
+            }
+          }
+          var caps = [-1, 1];
+          for (var ci = 0; ci < 2; ci++) {
+            var cc2 = c + caps[ci];
+            if (cc2 < 0 || cc2 > 7) continue;
+            var f3 = idx(r1, cc2);
+            var tgt = b[f3];
+            if (tgt && tgt.charAt(0) !== color) {
+              moves.push({ from:i, to:f3, piece:p, promo: r1 === promoRow });
+            } else if (!tgt && st.ep === f3) {
+              moves.push({ from:i, to:f3, piece:p, ep:true });
+            }
+          }
+        }
+      } else if (t === 'N') {
+        for (var n = 0; n < KNIGHT.length; n++) {
+          var nr = r + KNIGHT[n][0], nc = c + KNIGHT[n][1];
+          if (!inside(nr, nc)) continue;
+          var nf = idx(nr, nc), nt = b[nf];
+          if (!nt || nt.charAt(0) !== color) moves.push({ from:i, to:nf, piece:p });
+        }
+      } else if (t === 'K') {
+        for (var k = 0; k < ALL8.length; k++) {
+          var kr = r + ALL8[k][0], kc = c + ALL8[k][1];
+          if (!inside(kr, kc)) continue;
+          var kf = idx(kr, kc), kt = b[kf];
+          if (!kt || kt.charAt(0) !== color) moves.push({ from:i, to:kf, piece:p });
+        }
+        var enemy = color === W ? B : W;
+        if (color === W && i === 60) {
+          if (st.castling.wK && !b[61] && !b[62] && !isAttacked(b, 7, 4, enemy) && !isAttacked(b, 7, 5, enemy) && !isAttacked(b, 7, 6, enemy)) {
+            moves.push({ from:60, to:62, piece:p, castle:'K' });
+          }
+          if (st.castling.wQ && !b[59] && !b[58] && !b[57] && !isAttacked(b, 7, 4, enemy) && !isAttacked(b, 7, 3, enemy) && !isAttacked(b, 7, 2, enemy)) {
+            moves.push({ from:60, to:58, piece:p, castle:'Q' });
+          }
+        }
+        if (color === B && i === 4) {
+          if (st.castling.bK && !b[5] && !b[6] && !isAttacked(b, 0, 4, enemy) && !isAttacked(b, 0, 5, enemy) && !isAttacked(b, 0, 6, enemy)) {
+            moves.push({ from:4, to:6, piece:p, castle:'K' });
+          }
+          if (st.castling.bQ && !b[3] && !b[2] && !b[1] && !isAttacked(b, 0, 4, enemy) && !isAttacked(b, 0, 3, enemy) && !isAttacked(b, 0, 2, enemy)) {
+            moves.push({ from:4, to:2, piece:p, castle:'Q' });
+          }
+        }
+      } else {
+        var dirs = t === 'B' ? DIAG : (t === 'R' ? ORTH : ALL8);
+        for (var d2 = 0; d2 < dirs.length; d2++) {
+          var sr = r + dirs[d2][0], sc = c + dirs[d2][1];
+          while (inside(sr, sc)) {
+            var sf = idx(sr, sc), st2 = b[sf];
+            if (!st2) {
+              moves.push({ from:i, to:sf, piece:p });
+            } else {
+              if (st2.charAt(0) !== color) moves.push({ from:i, to:sf, piece:p });
+              break;
+            }
+            sr += dirs[d2][0]; sc += dirs[d2][1];
+          }
+        }
+      }
+    }
+    return moves;
+  }
+
+  function makeMove(b, st, mv){
+    var nb = b.slice();
+    var piece = nb[mv.from];
+    var color = piece.charAt(0);
+    nb[mv.from] = null;
+    nb[mv.to] = piece;
+
+    if (mv.ep) {
+      var capIdx = mv.to + (color === W ? 8 : -8);
+      if (capIdx >= 0 && capIdx < 64) nb[capIdx] = null;
+    }
+    if (mv.promo) nb[mv.to] = color + 'Q';
+    if (mv.castle === 'K') {
+      if (color === W) { nb[63] = null; nb[61] = 'wR'; }
+      else { nb[7] = null; nb[5] = 'bR'; }
+    } else if (mv.castle === 'Q') {
+      if (color === W) { nb[56] = null; nb[59] = 'wR'; }
+      else { nb[0] = null; nb[3] = 'bR'; }
+    }
+
+    var nc = { wK: st.castling.wK, wQ: st.castling.wQ, bK: st.castling.bK, bQ: st.castling.bQ };
+    if (piece === 'wK') { nc.wK = false; nc.wQ = false; }
+    if (piece === 'bK') { nc.bK = false; nc.bQ = false; }
+    if (mv.from === 63 || mv.to === 63) nc.wK = false;
+    if (mv.from === 56 || mv.to === 56) nc.wQ = false;
+    if (mv.from === 7 || mv.to === 7) nc.bK = false;
+    if (mv.from === 0 || mv.to === 0) nc.bQ = false;
+
+    var ep = null;
+    if (piece.charAt(1) === 'P' && Math.abs(mv.to - mv.from) === 16) {
+      ep = (mv.from + mv.to) / 2;
+    }
+
+    return {
+      board: nb,
+      state: { castling: nc, ep: ep, turn: color === W ? B : W }
+    };
+  }
+
+  function legalMoves(b, st, color){
+    var pseudo = pseudoMoves(b, st, color);
+    var enemy = color === W ? B : W;
+    var out = [];
+    for (var i = 0; i < pseudo.length; i++) {
+      var mv = pseudo[i];
+      var res = makeMove(b, st, mv);
+      var k = res.board.indexOf(color + 'K');
+      if (k === -1 || !isAttacked(res.board, k >> 3, k & 7, enemy)) out.push(mv);
+    }
+    return out;
+  }
+
+  function inCheck(b, color){
+    var k = b.indexOf(color + 'K');
+    if (k === -1) return false;
+    return isAttacked(b, k >> 3, k & 7, color === W ? B : W);
+  }
+
+  function statusOf(b, st, color){
+    var moves = legalMoves(b, st, color);
+    var chk = inCheck(b, color);
+    if (!moves.length) {
+      return { over: true, type: chk ? 'checkmate' : 'stalemate', winner: chk ? (color === W ? B : W) : null };
+    }
+    return { over: false, type: chk ? 'check' : 'normal', winner: null };
+  }
+
+  var CENTER = (function(){
+    var t = [];
+    for (var r = 0; r < 8; r++) {
+      t.push([]);
+      for (var c = 0; c < 8; c++) {
+        var dr = Math.abs(r - 3.5), dc = Math.abs(c - 3.5);
+        t[r].push(Math.round((7 - (dr + dc)) * 4));
+      }
+    }
+    return t;
+  })();
+
+  function evaluate(b){
+    var score = 0;
+    for (var i = 0; i < 64; i++) {
+      var p = b[i];
+      if (!p) continue;
+      var v = VAL[p.charAt(1)] + CENTER[i >> 3][i & 7];
+      score += p.charAt(0) === W ? v : -v;
+    }
+    return score;
+  }
+
+  function moveScore(b, mv){
+    var target = b[mv.to];
+    var s = 0;
+    if (target) s += 1000 + VAL[target.charAt(1)];
+    if (mv.promo) s += 800;
+    if (mv.castle) s += 60;
+    return s;
+  }
+
+  function search(b, st, depth, alpha, beta, color){
+    var moves = legalMoves(b, st, color);
+    if (!moves.length) {
+      if (inCheck(b, color)) return color === W ? -90000 - depth : 90000 + depth;
+      return 0;
+    }
+    if (depth === 0) {
+      var ev = evaluate(b);
+      return color === W ? ev : -ev;
+    }
+    moves.sort(function(x, y){ return moveScore(b, y) - moveScore(b, x); });
+
+    var best = -Infinity;
+    for (var i = 0; i < moves.length; i++) {
+      var res = makeMove(b, st, moves[i]);
+      var val = -search(res.board, res.state, depth - 1, -beta, -alpha, color === W ? B : W);
+      if (val > best) best = val;
+      if (best > alpha) alpha = best;
+      if (alpha >= beta) break;
+    }
+    return best;
+  }
+
+  function bestMove(b, st, color, depth){
+    var moves = legalMoves(b, st, color);
+    if (!moves.length) return null;
+    // variasi: acak urutan untuk langkah dengan skor sama
+    for (var i = moves.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = moves[i]; moves[i] = moves[j]; moves[j] = tmp;
+    }
+    moves.sort(function(x, y){ return moveScore(b, y) - moveScore(b, x); });
+
+    var bestVal = -Infinity, bestList = [];
+    for (var m = 0; m < moves.length; m++) {
+      var res = makeMove(b, st, moves[m]);
+      var val = -search(res.board, res.state, depth - 1, -Infinity, Infinity, color === W ? B : W);
+      if (val > bestVal + 1) { bestVal = val; bestList = [moves[m]]; }
+      else if (val >= bestVal - 1 && val <= bestVal + 1) { bestList.push(moves[m]); }
+    }
+    if (!bestList.length) bestList = [moves[0]];
+    return bestList[Math.floor(Math.random() * bestList.length)];
+  }
+
+  return {
+    W: W, B: B,
+    newState: newState,
+    legalMoves: legalMoves,
+    makeMove: makeMove,
+    statusOf: statusOf,
+    inCheck: inCheck,
+    bestMove: bestMove,
+    idx: idx
+  };
+})();
+
+/* ---------- CHESS UI ---------- */
+var SOLID = { K:'\u265A\uFE0E', Q:'\u265B\uFE0E', R:'\u265C\uFE0E', B:'\u265D\uFE0E', N:'\u265E\uFE0E', P:'\u265F\uFE0E' };
+var chessGame = Chess.newState();
+var chessUI = { selected: null, lastMove: null, busy: false, thinking: false };
+
+function chessReset(){
+  chessGame = Chess.newState();
+  chessUI = { selected: null, lastMove: null, busy: false, thinking: false };
+  renderChess();
+}
+
+function chessApply(mv){
+  var res = Chess.makeMove(chessGame.board, chessGame, mv);
+  chessGame.board = res.board;
+  chessGame.castling = res.state.castling;
+  chessGame.ep = res.state.ep;
+  chessGame.turn = res.state.turn;
+  chessUI.lastMove = mv;
+  chessUI.selected = null;
+}
+
+function chessAfterMove(){
+  var st = Chess.statusOf(chessGame.board, chessGame, chessGame.turn);
+  if (st.over) {
+    chessGame.over = true;
+    chessGame.result = st.type;
+    chessGame.winner = st.winner;
+    state.chess.played += 1;
+    if (st.type === 'checkmate' && st.winner === Chess.W) state.chess.wins += 1;
+    persist();
+  }
+}
+
+function chessSelect(sq){
+  if (!state.chess.approved || chessUI.busy || chessGame.over) return;
+
+  if (chessGame.turn !== Chess.W) {
+    return toast('Tunggu MiNam menyelesaikan langkahnya.', 'error');
+  }
+
+  var piece = chessGame.board[sq];
+
+  if (chessUI.selected !== null) {
+    var legal = Chess.legalMoves(chessGame.board, chessGame, Chess.W);
+    var mv = null;
+    for (var i = 0; i < legal.length; i++) {
+      if (legal[i].from === chessUI.selected && legal[i].to === sq) { mv = legal[i]; break; }
+    }
+    if (mv) {
+      chessApply(mv);
+      chessAfterMove();
+      renderChess();
+      if (chessGame.over) return chessFinish();
+      chessAiTurn();
+      return;
+    }
+  }
+
+  if (piece && piece.charAt(0) === Chess.W) {
+    chessUI.selected = sq;
+    renderChess();
+  } else {
+    chessUI.selected = null;
+    renderChess();
+  }
+}
+
+function chessAiTurn(){
+  if (chessGame.over) return;
+  chessUI.busy = true;
+  chessUI.thinking = true;
+  renderChess();
+
+  setTimeout(function(){
+    var depth = clamp(parseInt(readValue('chessLevel'), 10) || 2, 1, 3);
+    var mv = null;
+    try {
+      mv = Chess.bestMove(chessGame.board, chessGame, Chess.B, depth);
+    } catch (e) {
+      mv = null;
+    }
+    if (mv) {
+      chessApply(mv);
+      chessAfterMove();
+    }
+    chessUI.busy = false;
+    chessUI.thinking = false;
+    renderChess();
+    if (chessGame.over) chessFinish();
+  }, 260);
+}
+
+function chessFinish(){
+  var res = chessGame.result;
+  var status = $('#chessStatus');
+  if (res === 'checkmate') {
+    if (chessGame.winner === Chess.W) toast('Skakmat! Kamu menang.');
+    else toast('Skakmat. MiNam menang, coba lagi.', 'error');
+  } else if (res === 'stalemate') {
+    toast('Remis (stalemate).');
+  }
+  if (status) status.classList.add('warn');
+}
+
+function renderChess(){
+  var lockCard = $('#chessLockCard');
+  var gameCard = $('#chessGameCard');
+  var navTag = $('#chessNavTag');
+  if (!lockCard || !gameCard) return;
+
+  if (navTag) {
+    navTag.textContent = state.chess.approved ? 'OPEN' : 'LOCK';
+  }
+
+  if (!state.chess.approved) {
+    lockCard.hidden = false;
+    gameCard.hidden = true;
+    var note = $('#chessLockNote');
+    if (note) note.textContent = 'Akses Chess vs MiNam masih terkunci. Admin harus menyetujuinya di Admin Panel.';
+    return;
+  }
+
+  lockCard.hidden = true;
+  gameCard.hidden = false;
+
+  var board = $('#chessBoard');
+  if (!board) return;
+
+  var legal = chessGame.over ? [] : Chess.legalMoves(chessGame.board, chessGame, Chess.W);
+  var selectedMoves = {};
+  if (chessUI.selected !== null) {
+    legal.forEach(function(m){
+      if (m.from === chessUI.selected) selectedMoves[m.to] = true;
+    });
+  }
+
+  var checkSq = -1;
+  if (Chess.inCheck(chessGame.board, chessGame.turn)) {
+    checkSq = chessGame.board.indexOf(chessGame.turn + 'K');
+  }
+
+  var html = '';
+  for (var i = 0; i < 64; i++) {
+    var r = i >> 3, c = i & 7;
+    var cls = ['sq', ((r + c) % 2 === 1) ? 'dark' : 'light'];
+    if (chessUI.selected === i) cls.push('sel');
+    if (selectedMoves[i]) cls.push(chessGame.board[i] ? 'capture' : 'move');
+    if (chessUI.lastMove && (chessUI.lastMove.from === i || chessUI.lastMove.to === i)) cls.push('last');
+    if (checkSq === i) cls.push('check');
+    var p = chessGame.board[i];
+    var glyph = p ? '<span class="pc pc-' + p.charAt(0) + '">' + SOLID[p.charAt(1)] + '</span>' : '';
+    var label = 'kotak ' + String.fromCharCode(97 + c) + (8 - r) + (p ? ' ' + p : ' kosong');
+    html += '<button type="button" class="' + cls.join(' ') + '" data-action="chess-sq" data-sq="' + i + '" aria-label="' + esc(label) + '">' + glyph + '</button>';
+  }
+  board.innerHTML = html;
+
+  var statusEl = $('#chessStatus');
+  var statusText = $('#chessStatusText');
+  if (statusEl && statusText) {
+    statusEl.classList.remove('thinking', 'warn');
+    if (chessGame.over) {
+      statusEl.classList.add('warn');
+      if (chessGame.result === 'checkmate') {
+        statusText.textContent = chessGame.winner === Chess.W
+          ? 'Skakmat! Kamu menang. Tekan "Game Baru" untuk main lagi.'
+          : 'Skakmat. MiNam menang. Tekan "Game Baru" untuk mencoba lagi.';
+      } else {
+        statusText.textContent = 'Remis (stalemate). Tekan "Game Baru" untuk main lagi.';
+      }
+    } else if (chessUI.thinking) {
+      statusEl.classList.add('thinking');
+      statusText.textContent = 'MiNam sedang berpikir...';
+    } else if (chessGame.turn === Chess.W) {
+      statusText.textContent = Chess.inCheck(chessGame.board, Chess.W)
+        ? 'Kamu diskak! Selamatkan Raja-mu.'
+        : 'Giliran kamu (putih). Ketuk buah lalu kotak tujuan.';
+    } else {
+      statusText.textContent = 'Giliran MiNam (hitam).';
+    }
+  }
+
+  var stats = $('#chessStats');
+  if (stats) {
+    stats.innerHTML =
+      '<div class="stat"><div class="stat-label">Menang</div><div class="stat-value">' + state.chess.wins + '</div></div>' +
+      '<div class="stat"><div class="stat-label">Total Game</div><div class="stat-value">' + state.chess.played + '</div></div>' +
+      '<div class="stat"><div class="stat-label">Kamu</div><div class="stat-value">Putih</div></div>' +
+      '<div class="stat"><div class="stat-label">MiNam</div><div class="stat-value">Hitam</div></div>';
+  }
+}
+
+/* =========================================================
+   18. ADMIN PANEL
+   ========================================================= */
+function renderAdmin(){
+  var gate = $('#adminGate');
+  var panel = $('#adminPanel');
+  if (!gate || !panel) return;
+
+  gate.hidden = adminUnlocked;
+  panel.hidden = !adminUnlocked;
+  if (!adminUnlocked) return;
+
+  var w = $('#adminWallet'), b = $('#adminBank'), rate = $('#adminRate'), mult = $('#adminMult');
+  if (w && document.activeElement !== w) w.value = Math.round(state.wallet);
+  if (b && document.activeElement !== b) b.value = Math.round(state.bank);
+  if (rate && document.activeElement !== rate) rate.value = state.bankRate;
+  if (mult && document.activeElement !== mult) mult.value = state.quiz.rewardMult;
+
+  var toggle = $('#chessToggleBtn');
+  if (toggle) {
+    toggle.textContent = state.chess.approved ? 'Cabut Akses' : 'Aktifkan';
+    toggle.className = 'btn btn-sm ' + (state.chess.approved ? 'btn-danger' : 'btn-primary');
+  }
+
+  var stats = $('#adminStats');
+  if (stats) {
+    stats.innerHTML =
+      '<div class="stat"><div class="stat-label">Chess</div><div class="stat-value">' + (state.chess.approved ? 'Terbuka' : 'Terkunci') + '</div></div>' +
+      '<div class="stat"><div class="stat-label">Akun</div><div class="stat-value">' + esc(state.account ? state.account.name : '-') + '</div></div>' +
+      '<div class="stat"><div class="stat-label">Bisnis</div><div class="stat-value">' + state.businesses.length + '</div></div>' +
+      '<div class="stat"><div class="stat-label">Aset</div><div class="stat-value">' + state.assets.length + '</div></div>' +
+      '<div class="stat"><div class="stat-label">Petak Kebun</div><div class="stat-value">' + state.garden.plots.length + '</div></div>' +
+      '<div class="stat"><div class="stat-label">Sesi Quiz</div><div class="stat-value">' + state.quiz.sessions + '</div></div>';
+  }
+}
+
+function adminUnlock(){
+  var fb = $('#adminFeedback');
+  var now = Date.now();
+  if (now < adminLockUntil) {
+    var wait = Math.ceil((adminLockUntil - now) / 1000);
+    if (fb) { fb.className = 'feedback bad'; fb.textContent = 'Terlalu banyak percobaan. Coba lagi dalam ' + wait + ' detik.'; }
+    return;
+  }
+  var pass = readValue('adminPass').trim();
+  if (pass === ADMIN_PASSWORD) {
+    adminUnlocked = true;
+    var input = $('#adminPass');
+    if (input) input.value = '';
+    if (fb) { fb.className = 'feedback ok'; fb.textContent = 'Panel admin terbuka.'; }
+    renderAdmin();
+    toast('Selamat datang, Admin.');
+  } else {
+    adminLockUntil = now + 30000;
+    if (fb) { fb.className = 'feedback bad'; fb.textContent = 'Password salah. Panel terkunci 30 detik.'; }
+    toast('Password admin salah.', 'error');
+  }
+}
+
+function adminToggleChess(){
+  state.chess.approved = !state.chess.approved;
+  persist();
+  renderAdmin();
+  renderChess();
+  toast(state.chess.approved ? 'Akses Chess dibuka untuk pemain.' : 'Akses Chess dicabut.');
+}
+
+function adminSave(){
+  var fb = $('#adminSaveFeedback');
+  var wallet = Math.floor(Number(readValue('adminWallet')));
+  var bank = Math.floor(Number(readValue('adminBank')));
+  var rate = Number(readValue('adminRate'));
+  var mult = Number(readValue('adminMult'));
+
+  if (!isFinite(wallet) || wallet < 0) wallet = state.wallet;
+  if (!isFinite(bank) || bank < 0) bank = state.bank;
+  if (!isFinite(rate) || rate < 0 || rate > 100) rate = state.bankRate;
+  if (!isFinite(mult) || mult < 0.1 || mult > 20) mult = state.quiz.rewardMult;
+
+  accrueBank(true);
+  var oldWallet = state.wallet;
+  var oldBank = state.bank;
+  state.wallet = wallet;
+  state.bank = bank;
+  state.bankRate = rate;
+  state.quiz.rewardMult = mult;
+  state.bankLast = Date.now();
+
+  var dw = Math.round(state.wallet - oldWallet);
+  var db = Math.round(state.bank - oldBank);
+  if (dw !== 0 || db !== 0) {
+    var desc = 'Penyesuaian admin';
+    if (db !== 0) desc += ' (bank ' + (db > 0 ? '+' : '-') + rupiah(Math.abs(db)) + ')';
+    pushTransaction(desc, dw);
+  }
+  persist();
+
+  if (fb) { fb.className = 'feedback ok'; fb.textContent = 'Pengaturan tersimpan.'; }
+  toast('Pengaturan admin tersimpan.');
+  renderAdmin();
+  renderMoney();
+  renderBank();
+}
+
+function adminLock(){
+  adminUnlocked = false;
+  var fb = $('#adminFeedback');
+  if (fb) { fb.className = 'feedback'; fb.textContent = ''; }
+  renderAdmin();
+  toast('Panel admin dikunci.');
+}
+
+function adminReset(){
+  var ok = window.confirm('Reset semua data permainan? Tindakan ini tidak bisa dibatalkan.');
+  if (!ok) return;
+  var wasAdmin = adminUnlocked;
+  Store.remove(STORAGE_KEY);
+  state = defaultState();
+  adminUnlocked = wasAdmin;
+  chessReset();
+  persist();
+  renderAll();
+  setView('home');
+  toast('Semua data permainan telah direset.');
+}
+
+/* =========================================================
+   19. RENDER SEMUA
+   ========================================================= */
+function renderAll(){
+  renderMoney();
+  renderHomeStats();
+  renderAccount();
+  renderQuiz();
+  renderRoom();
+  renderGarden();
+  renderShop();
+  renderBusiness();
+  renderOffers();
+  renderAssetPrices();
+  renderAssets();
+  renderBank();
+  renderLeaderboard();
+  renderAdmin();
+  renderChess();
+}
+
+/* =========================================================
+   20. ACTIONS (delegasi event)
+   ========================================================= */
+var actions = {
+  'drawer-open': function(){ openDrawer(); },
+  'drawer-close': function(){ closeDrawer(); },
+  'nav': function(el){ setView(el.getAttribute('data-view')); },
+
+  'account-register': function(){ registerAccount(); },
+  'account-login': function(){ loginAccount(); },
+  'account-logout': function(){
+    state.loggedIn = false;
+    persist();
+    renderAccount();
+    renderLeaderboard();
+    toast('Kamu sudah keluar.');
+  },
+  'account-forget': function(){
+    if (!window.confirm('Hapus akun dari perangkat ini?')) return;
+    state.account = null;
+    state.loggedIn = false;
+    persist();
+    renderAccount();
+    toast('Akun dihapus.');
+  },
+
+  'quiz-start': function(){ startQuizSession(); },
+  'quiz-submit': function(){ submitQuizAnswer(false); },
+  'quiz-skip': function(){ submitQuizAnswer(true); },
+
+  'room-create': function(){ roomCreate(); },
+  'room-join': function(){ roomJoin(); },
+  'room-start': function(){ roomStartRound(); },
+  'room-submit': function(){ roomSubmit(false); },
+  'room-skip': function(){ roomSubmit(true); },
+  'room-leave': function(){
+    state.room = null;
+    persist();
+    renderRoom();
+    toast('Keluar dari room.');
+  },
+
+  'chess-new': function(){
+    if (!state.chess.approved) return toast('Chess masih terkunci.', 'error');
+    chessReset();
+    toast('Game baru dimulai.');
+  },
+  'chess-sq': function(el){ chessSelect(Number(el.getAttribute('data-sq'))); },
+
+  'garden-plant': function(){ plantSeed(); },
+  'garden-harvest': function(el){ harvestPlot(Number(el.getAttribute('data-plot'))); },
+  'garden-water': function(el){ waterPlot(Number(el.getAttribute('data-plot'))); },
+  'garden-boost': function(el){ boostPlot(Number(el.getAttribute('data-plot'))); },
+
+  'shop-buy-seed': function(el){ buySeed(el.getAttribute('data-seed')); },
+  'shop-buy-fert': function(){ buyFert(); },
+  'shop-buy-plot': function(){ buyPlot(); },
+
+  'biz-start': function(){ startBusiness(); },
+  'biz-collect': function(el){ collectBusiness(el.getAttribute('data-id')); },
+  'offers-refresh': function(){ refreshOffers(); },
+  'offer-accept': function(el){ acceptOffer(el.getAttribute('data-id')); },
+  'offer-decline': function(el){ declineOffer(el.getAttribute('data-id')); },
+
+  'asset-show': function(){ renderAssetPrices(); },
+  'asset-buy': function(el){ buyAsset(el.getAttribute('data-cat'), el.getAttribute('data-idx')); },
+  'asset-sell': function(el){ sellAsset(el.getAttribute('data-id')); },
+
+  'bank-deposit': function(){ bankDeposit(); },
+  'bank-withdraw': function(){ bankWithdraw(); },
+  'bank-collect': function(){ bankCollect(); },
+
+  'admin-unlock': function(){ adminUnlock(); },
+  'admin-toggle-chess': function(){ adminToggleChess(); },
+  'admin-save': function(){ adminSave(); },
+  'admin-lock': function(){ adminLock(); },
+  'admin-reset': function(){ adminReset(); }
+};
+
+/* =========================================================
+   21. EVENT BINDING
+   ========================================================= */
+document.addEventListener('click', function(e){
+  var target = e.target;
+  if (!target || !target.closest) return;
+
+  var el = target.closest('[data-action]');
+  if (el) {
+    var name = el.getAttribute('data-action');
+    var fn = actions[name];
+    if (fn) {
+      e.preventDefault();
+      try { fn(el, e); } catch (err) { console.error(err); toast('Terjadi kesalahan.', 'error'); }
+      return;
+    }
+  }
+
+  if (target.id === 'backdrop' || (target.closest && target.closest('#backdrop'))) {
+    closeDrawer();
+  }
+});
+
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape') {
+    closeDrawer();
+  }
+  if (e.key !== 'Enter') return;
+  var id = e.target && e.target.id;
+  if (id === 'quizAnswer') { e.preventDefault(); submitQuizAnswer(false); }
+  else if (id === 'roomAnswer') { e.preventDefault(); roomSubmit(false); }
+  else if (id === 'adminPass') { e.preventDefault(); adminUnlock(); }
+  else if (id === 'loginPin') { e.preventDefault(); loginAccount(); }
+  else if (id === 'regPin') { e.preventDefault(); registerAccount(); }
+});
+
+window.addEventListener('hashchange', function(){
+  var h = '';
+  try { h = window.location.hash || ''; } catch (e) { return; }
+  if (h.indexOf('#/') === 0) {
+    var name = h.slice(2).toLowerCase();
+    if (name !== currentView && VIEWS.indexOf(name) !== -1) setView(name);
+  }
+});
+
+document.addEventListener('visibilitychange', function(){
+  if (!document.hidden) {
+    accrueBank(true);
+    renderMoney();
+    renderBank();
+    renderGarden();
+    if (currentView === 'business') renderBusiness();
+  }
+});
+
+/* =========================================================
+   22. BOOT
+   ========================================================= */
+function boot(){
+  load();
+
+  // bunga berjalan dihitung diam-diam saat halaman dibuka
+  accrueBank(true);
+  persist();
+
+  var note = $('#storageNote');
+  if (note) {
+    note.textContent = Store.available
+      ? 'Data permainan tersimpan otomatis di browser ini.'
+      : 'Penyimpanan browser tidak tersedia. Data hanya bertahan selama halaman ini terbuka.';
+  }
+
+  buildClockFace();
+  tickClock();
+  setInterval(tickClock, 200);
+  setInterval(tickTimers, 500);
+  setInterval(function(){
+    if (currentView === 'bank') renderBank();
+  }, 5000);
+
+  renderAll();
+  setView(VIEWS.indexOf(currentView) !== -1 ? currentView : 'home');
+
+  // hash awal
+  try {
+    var h = window.location.hash || '';
+    if (h.indexOf('#/') === 0) {
+      var start = h.slice(2).toLowerCase();
+      if (VIEWS.indexOf(start) !== -1) setView(start);
+    }
+  } catch (e) {}
+
+  // fokus otomatis bila sesi quiz aktif
+  if (state.quiz.session && !state.quiz.session.finished) {
+    var inp = $('#quizAnswer');
+    if (inp) inp.disabled = false;
+  }
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', boot);
+} else {
+  boot();
+}
+
+})();
+</script>
+</body>
+</html>
